@@ -34,9 +34,9 @@ describe('ui translations', () => {
 describe('localized content', () => {
   const bundle = buildBundleFromSource();
   it('English overlay matches the German entries (checked while building)', () => {
-    const withEn = bundle.idVocab.filter((v) => v.en);
-    expect(withEn.length).toBe(bundle.idVocab.length);
-    expect(bundle.idVocab.filter((v) => v.ex && !v.exEn)).toEqual([]);
+    const translatable = bundle.idVocab;
+    expect(translatable.filter((v) => !v.en).length).toBe(0);
+    expect(translatable.filter((v) => v.ex && !v.exEn)).toEqual([]);
   });
   it('swaps German for English when available and keeps German otherwise', () => {
     const en = localizeBundle(bundle, 'en');
