@@ -14,6 +14,7 @@ import { GRAMMAR_B } from './data/id/grammar-b.ts';
 import { GRAMMAR_C } from './data/id/grammar-c.ts';
 import { CANDO_ID, READINGS } from './data/id/readings.ts';
 import { JV_A1, JV_A2, JV_B1 } from './data/jv/vocab.ts';
+import { JV_A1_EN, JV_A2_EN, JV_B1_EN } from './data/en/vocab-jv.ts';
 import { A1_EN, A2_EN } from './data/en/vocab-a.ts';
 import { B1_EN, B2_EN } from './data/en/vocab-b.ts';
 import { C1_EN } from './data/en/vocab-c.ts';
@@ -64,20 +65,27 @@ function parseVocab(): VocabEntry[] {
 function parseJv(): JvEntry[] {
   const out: JvEntry[] = [];
   let order = 0;
-  const src: [Level, string][] = [
-    ['A1', JV_A1],
-    ['A2', JV_A2],
-    ['B1', JV_B1],
+  const src: [Level, string, string][] = [
+    ['A1', JV_A1, JV_A1_EN],
+    ['A2', JV_A2, JV_A2_EN],
+    ['B1', JV_B1, JV_B1_EN],
   ];
   const seen = new Set<string>();
-  for (const [level, text] of src) {
-    for (const [ngoko, krama, ki, de, pos, note] of lines(text)) {
+  for (const [level, text, textEn] of src) {
+    const en = lines(textEn);
+    const rows = lines(text);
+    if (en.length !== rows.length) throw new Error(`English Javanese overlay ${level}: ${en.length} rows, expected ${rows.length}`);
+    for (const [i, [ngoko, krama, ki, de, pos, note]] of rows.entries()) {
+      const [enWord, enText, enNote] = en[i];
+      if (enWord !== ngoko) throw new Error(`English Javanese overlay ${level} row ${i}: "${enWord}" != "${ngoko}"`);
       let id = slug(ngoko);
       while (seen.has(id)) id += '~';
       seen.add(id);
       const e: JvEntry = { id, ngoko, krama: krama === '=' || !krama ? ngoko : krama, de, pos, level, order: order++ };
       if (ki) e.ki = ki === '=' ? ngoko : ki;
       if (note) e.note = note;
+      if (enText) e.en = enText;
+      if (enNote) e.noteEn = enNote;
       out.push(e);
     }
   }

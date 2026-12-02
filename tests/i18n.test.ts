@@ -46,6 +46,8 @@ describe('localized content', () => {
     // entries without an English overlay keep the German text
     const partial = { ...bundle, idVocab: bundle.idVocab.map((v, i) => (i === 0 ? { ...v, en: undefined, exEn: undefined } : v)) };
     expect(localizeBundle(partial, 'en').idVocab[0].de).toBe(bundle.idVocab[0].de);
+    expect(bundle.jvVocab.every((v) => v.en)).toBe(true);
+    expect(bundle.jvVocab.filter((v) => v.note && !v.noteEn)).toEqual([]);
     expect(localizeBundle(bundle, 'de')).toBe(bundle);
   });
   it('does not change ids or card structure between languages', () => {
