@@ -63,6 +63,10 @@ describe('localized content', () => {
       });
       expect(lesson.en!.ex?.length ?? lesson.exercises.length).toBe(lesson.exercises.length);
     }
+    // nothing that ships in the repo is left without an English version
+    expect(bundle.grammar.filter((x) => !x.en).map((x) => x.id)).toEqual([]);
+    expect(bundle.readings.filter((r) => !r.en || !r.titleEn).map((r) => r.id)).toEqual([]);
+    expect([...bundle.cando.id, ...bundle.cando.jv].filter((c) => !c.itemsEn).map((c) => c.level)).toEqual([]);
     expect(localizeBundle(bundle, 'de')).toBe(bundle);
   });
   it('does not change ids or card structure between languages', () => {
