@@ -2,7 +2,7 @@
 // Used by the seed script (→ MongoDB) and by tests. NOT imported by the web client.
 import { createHash } from 'node:crypto';
 import { lines } from './helpers.ts';
-import type { ContentBundle, GrammarEn, GrammarPoint, JvEntry, Level, VocabEntry } from './types.ts';
+import type { CanDo, ContentBundle, GrammarEn, GrammarPoint, JvEntry, Level, VocabEntry } from './types.ts';
 import { A1, A2 } from './data/id/vocab-a.ts';
 import { B1, B2 } from './data/id/vocab-b.ts';
 import { C1 } from './data/id/vocab-c.ts';
@@ -17,6 +17,7 @@ import { JV_A1, JV_A2, JV_B1 } from './data/jv/vocab.ts';
 import { GRAMMAR_A_EN } from './data/en/grammar-a.ts';
 import { GRAMMAR_B_EN } from './data/en/grammar-b.ts';
 import { GRAMMAR_C_EN } from './data/en/grammar-c.ts';
+import { CANDO_JV_EN, GRAMMAR_JV_EN } from './data/en/grammar-jv.ts';
 import { JV_A1_EN, JV_A2_EN, JV_B1_EN } from './data/en/vocab-jv.ts';
 import { A1_EN, A2_EN } from './data/en/vocab-a.ts';
 import { B1_EN, B2_EN } from './data/en/vocab-b.ts';
@@ -95,7 +96,14 @@ function parseJv(): JvEntry[] {
   return out;
 }
 
-const GRAMMAR_EN: Record<string, GrammarEn> = { ...GRAMMAR_A_EN, ...GRAMMAR_B_EN, ...GRAMMAR_C_EN };
+const GRAMMAR_EN: Record<string, GrammarEn> = { ...GRAMMAR_A_EN, ...GRAMMAR_B_EN, ...GRAMMAR_C_EN, ...GRAMMAR_JV_EN };
+
+function withItemsEn(c: CanDo, en: Record<string, string[]>): CanDo {
+  const items = en[c.level];
+  if (!items) return c;
+  if (items.length !== c.items.length) throw new Error(`English can-do ${c.level}: ${items.length} items, expected ${c.items.length}`);
+  return { ...c, itemsEn: items };
+}
 
 function withGrammarEn(points: GrammarPoint[]): GrammarPoint[] {
   for (const id of Object.keys(GRAMMAR_EN)) {
@@ -120,7 +128,7 @@ export function buildBundleFromSource(): ContentBundle {
     jvVocab: parseJv(),
     grammar: withGrammarEn([...GRAMMAR_A, ...GRAMMAR_B, ...GRAMMAR_C, ...GRAMMAR_C2, ...GRAMMAR_JV]),
     readings: [...READINGS, ...READINGS_C2],
-    cando: { id: [...CANDO_ID, ...(CANDO_C2.items.length ? [CANDO_C2] : [])], jv: CANDO_JV },
+    cando: { id: [...CANDO_ID, ...(CANDO_C2.items.length ? [CANDO_C2] : [])], jv: CANDO_JV.map((c) => withItemsEn(c, CANDO_JV_EN)) },
   };
   return { version: contentVersion(body), ...body };
 }
