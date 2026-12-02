@@ -4,6 +4,12 @@
 
 Selbst gehostete Lern-Web-App für **Bahasa Indonesia (A1–C1)**, die Schrift **Aksara Jawa (Hanacaraka)** und **Basa Jawa** mit den Sprachebenen Ngoko, Krama und Krama inggil. Die Oberfläche ist **zweisprachig (Deutsch und Englisch)**, für Handy und Desktop gebaut und als PWA installierbar. Ein **KI-Tutor** lässt sich über **MCP** anbinden.
 
+## Dokumentation
+
+**[Dokumentation mit Screenshots](docs/de/README.md)**: Feature-Tour, Einrichtung, Inhalte & Übersetzungen, Architektur ([English](docs/en/README.md)).
+
+<p align="center"><img src="docs/screenshots/de/dashboard.png" width="260" alt="Belajar: Startseite"></p>
+
 ## Unterstützen
 
 [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.com/donate/?hosted_button_id=TNSYA2FQA3RP8)
