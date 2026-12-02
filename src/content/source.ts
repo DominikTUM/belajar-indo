@@ -15,12 +15,14 @@ import { GRAMMAR_C } from './data/id/grammar-c.ts';
 import { CANDO_ID, READINGS } from './data/id/readings.ts';
 import { JV_A1, JV_A2, JV_B1 } from './data/jv/vocab.ts';
 import { A1_EN, A2_EN } from './data/en/vocab-a.ts';
+import { B1_EN, B2_EN } from './data/en/vocab-b.ts';
+import { C1_EN } from './data/en/vocab-c.ts';
 import { CANDO_JV, GRAMMAR_JV } from './data/jv/grammar.ts';
 
 const slug = (s: string) => s.toLowerCase().replace(/\s+/g, '_');
 
 /** English overlays (same rows, same order as the German source). Levels without an overlay show German. */
-const EN_VOCAB: Partial<Record<Level, string>> = { A1: A1_EN, A2: A2_EN };
+const EN_VOCAB: Partial<Record<Level, string>> = { A1: A1_EN, A2: A2_EN, B1: B1_EN, B2: B2_EN, C1: C1_EN };
 
 function parseVocab(): VocabEntry[] {
   const out: VocabEntry[] = [];

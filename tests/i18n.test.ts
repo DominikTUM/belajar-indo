@@ -35,16 +35,17 @@ describe('localized content', () => {
   const bundle = buildBundleFromSource();
   it('English overlay matches the German entries (checked while building)', () => {
     const withEn = bundle.idVocab.filter((v) => v.en);
-    expect(withEn.length).toBeGreaterThan(150);
-    expect(withEn.every((v) => v.en && v.exEn)).toBe(true);
+    expect(withEn.length).toBe(bundle.idVocab.length);
+    expect(bundle.idVocab.filter((v) => v.ex && !v.exEn)).toEqual([]);
   });
   it('swaps German for English when available and keeps German otherwise', () => {
     const en = localizeBundle(bundle, 'en');
     const saya = en.idVocab.find((v) => v.word === 'saya')!;
     expect(saya.de).toBe('I (neutral-polite)');
     expect(saya.exDe).toBe('I am German.');
-    const untranslated = bundle.idVocab.find((v) => !v.en)!;
-    expect(en.idVocab.find((v) => v.id === untranslated.id)!.de).toBe(untranslated.de);
+    // entries without an English overlay keep the German text
+    const partial = { ...bundle, idVocab: bundle.idVocab.map((v, i) => (i === 0 ? { ...v, en: undefined, exEn: undefined } : v)) };
+    expect(localizeBundle(partial, 'en').idVocab[0].de).toBe(bundle.idVocab[0].de);
     expect(localizeBundle(bundle, 'de')).toBe(bundle);
   });
   it('does not change ids or card structure between languages', () => {
