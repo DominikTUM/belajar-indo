@@ -15,7 +15,7 @@ Belajar ist Open Source und kostenlos nutzbar. Wenn dir die App beim Lernen hilf
 Belajar unterstützt **Deutsch und Englisch**. Die Sprache wird beim ersten Start aus dem Browser übernommen und lässt sich auf der Anmeldeseite sowie unter **Einstellungen → Sprache** umschalten.
 
 - **Oberfläche**: vollständig in beiden Sprachen.
-- **Lerninhalte** (Bedeutungen, Beispielsätze, Grammatiklektionen, Lesetexte): Deutsch ist die Basis, Englisch kommt schrittweise dazu. Wo noch keine englische Fassung existiert, zeigt die App automatisch den deutschen Text. Aktuell ist der Wortschatz A1 ins Englische übersetzt.
+- **Lerninhalte** (Bedeutungen, Beispielsätze, Grammatiklektionen, Lesetexte): Deutsch ist die Basis, Englisch liegt als Overlay darüber. Wo keine englische Fassung existiert, zeigt die App automatisch den deutschen Text. Übersetzt sind Wortschatz (Indonesisch A1–C1, Javanisch), Grammatiklektionen, Lesetexte und Can-do-Listen.
 - Übersetzungen sind willkommen, siehe [Inhalte erweitern](#inhalte-erweitern).
 
 ## Didaktischer Ansatz
@@ -111,7 +111,7 @@ docker compose up -d --build      # App + MongoDB + Redis + Elasticsearch (Auto-
 - `src/content/data/id/vocab-*.ts`: eine Zeile pro Wort: `wort|deutsch|wortart|beispiel|beispiel_de|wurzel`
 - **Englische Übersetzung**: `src/content/data/en/vocab-*.ts` enthält dieselben Zeilen in derselben Reihenfolge als `wort|english|example_en` und wird in `src/content/source.ts` eingebunden. `npm test` prüft, dass Wörter und Reihenfolge übereinstimmen.
 - **Oberflächentexte**: Der deutsche Text ist der Schlüssel, `t("Deutscher Text")`. Englische Texte stehen in `src/i18n/en.ts`. Fehlt ein Eintrag, erscheint der deutsche Text.
-- `src/content/data/id/grammar-*.ts`: Lektionen (Markdown) mit Übungen (`gap`, `mc`, `ord`, `tr`). Eine englische Fassung kommt in das optionale Feld `en` der Lektion (`title`, `summary`, `body`, `examples`, `exercises`).
+- `src/content/data/id/grammar-*.ts`: Lektionen (Markdown) mit Übungen (`gap`, `mc`, `ord`, `tr`). Die englische Fassung steht in `src/content/data/en/grammar-*.ts` (nach Lektions-`id`: `title`, `summary`, `body`, `examples` und `ex` für die Übungstexte, in derselben Reihenfolge). Lesetexte und Can-do-Listen: `src/content/data/en/readings.ts`. Fehlende oder unpassende Einträge lassen den Build bzw. `npm test` fehlschlagen.
 - `src/content/data/id/readings.ts`, `src/content/data/jv/*.ts`
 
 Danach `npm test` (Konsistenzprüfung) und `npm run seed`. Mit `AUTO_SEED=true` wird beim Start geseedet, falls die Datenbank leer ist.

@@ -15,7 +15,7 @@ Belajar is open source and free to use. If the app helps you learn, a donation i
 Belajar supports **German and English**. The language is taken from the browser on first start and can be switched on the sign-in page and under **Settings → Language**.
 
 - **Interface**: fully available in both languages.
-- **Learning content** (meanings, example sentences, grammar lessons, reading texts): German is the base language and English is being added step by step. Where no English version exists yet, the app automatically shows the German text. Currently the A1 vocabulary is translated into English.
+- **Learning content** (meanings, example sentences, grammar lessons, reading texts): German is the base language and English is layered on top as an overlay. Where no English version exists, the app automatically shows the German text. Vocabulary (Indonesian A1–C1, Javanese), grammar lessons, reading texts and can-do lists are translated.
 - Translations are welcome, see [Extending the content](#extending-the-content).
 
 ## Didactic approach
@@ -111,7 +111,7 @@ docker compose up -d --build      # app + MongoDB + Redis + Elasticsearch (auto-
 - `src/content/data/id/vocab-*.ts`: one line per word: `word|german|pos|example|example_de|root`
 - **English translation**: `src/content/data/en/vocab-*.ts` contains the same lines in the same order as `word|english|example_en` and is wired up in `src/content/source.ts`. `npm test` checks that words and order match.
 - **Interface texts**: the German text is the key, `t("German text")`. English texts live in `src/i18n/en.ts`. If an entry is missing, the German text is shown.
-- `src/content/data/id/grammar-*.ts`: lessons (Markdown) with exercises (`gap`, `mc`, `ord`, `tr`). An English version goes into the lesson's optional `en` field (`title`, `summary`, `body`, `examples`, `exercises`).
+- `src/content/data/id/grammar-*.ts`: lessons (Markdown) with exercises (`gap`, `mc`, `ord`, `tr`). The English version lives in `src/content/data/en/grammar-*.ts`, keyed by lesson `id` (`title`, `summary`, `body`, `examples`, and `ex` for the exercise texts, in the same order). Reading texts and can-do lists: `src/content/data/en/readings.ts`. Missing or mismatched entries make the build and `npm test` fail.
 - `src/content/data/id/readings.ts`, `src/content/data/jv/*.ts`
 
 Afterwards run `npm test` (consistency check) and `npm run seed`. With `AUTO_SEED=true` the content is seeded on start if the database is empty.
