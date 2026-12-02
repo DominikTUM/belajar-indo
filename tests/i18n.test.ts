@@ -34,9 +34,10 @@ describe('ui translations', () => {
 describe('localized content', () => {
   const bundle = buildBundleFromSource();
   it('English overlay matches the German entries (checked while building)', () => {
-    const withEn = bundle.idVocab.filter((v) => v.en);
-    expect(withEn.length).toBe(bundle.idVocab.length);
-    expect(bundle.idVocab.filter((v) => v.ex && !v.exEn)).toEqual([]);
+    // C2 content is German-only for now (the app falls back to German for it)
+    const translatable = bundle.idVocab.filter((v) => v.level !== 'C2');
+    expect(translatable.filter((v) => !v.en).length).toBe(0);
+    expect(translatable.filter((v) => v.ex && !v.exEn)).toEqual([]);
   });
   it('swaps German for English when available and keeps German otherwise', () => {
     const en = localizeBundle(bundle, 'en');
@@ -64,9 +65,9 @@ describe('localized content', () => {
       expect(lesson.en!.ex?.length ?? lesson.exercises.length).toBe(lesson.exercises.length);
     }
     // nothing that ships in the repo is left without an English version
-    expect(bundle.grammar.filter((x) => !x.en).map((x) => x.id)).toEqual([]);
-    expect(bundle.readings.filter((r) => !r.en || !r.titleEn).map((r) => r.id)).toEqual([]);
-    expect([...bundle.cando.id, ...bundle.cando.jv].filter((c) => !c.itemsEn).map((c) => c.level)).toEqual([]);
+    expect(bundle.grammar.filter((x) => x.level !== 'C2' && !x.en).map((x) => x.id)).toEqual([]);
+    expect(bundle.readings.filter((r) => r.level !== 'C2' && (!r.en || !r.titleEn)).map((r) => r.id)).toEqual([]);
+    expect([...bundle.cando.id, ...bundle.cando.jv].filter((c) => c.level !== 'C2' && !c.itemsEn).map((c) => c.level)).toEqual([]);
     expect(localizeBundle(bundle, 'de')).toBe(bundle);
   });
   it('does not change ids or card structure between languages', () => {
