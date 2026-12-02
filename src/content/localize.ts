@@ -1,6 +1,26 @@
 // Produces a view of the content bundle in the requested UI language. German is the
 // base language; English fields are optional overlays and fall back to German.
-import type { ContentBundle } from './types.ts';
+import type { ContentBundle, Exercise, GrammarEn } from './types.ts';
+
+export function applyExercises(exs: Exercise[], en: GrammarEn): Exercise[] {
+  if (en.exercises) return en.exercises;
+  const ex = en.ex;
+  if (!ex) return exs;
+  return exs.map((e, i) => {
+    const x = ex[i];
+    if (!x) return e;
+    const [text, ...opts] = Array.isArray(x) ? x : [x];
+    if (!text && !opts.length) return e;
+    switch (e.type) {
+      case 'mc':
+        return { ...e, q: text || e.q, options: opts.length === e.options.length ? opts : e.options };
+      case 'gap':
+        return { ...e, q: text || e.q };
+      default:
+        return { ...e, de: text || e.de };
+    }
+  });
+}
 
 export function localizeBundle(b: ContentBundle, lang: 'de' | 'en'): ContentBundle {
   if (lang !== 'en') return b;
@@ -16,7 +36,7 @@ export function localizeBundle(b: ContentBundle, lang: 'de' | 'en'): ContentBund
             summary: g.en.summary,
             body: g.en.body,
             examples: g.examples.map(([a, de], i): [string, string] => [a, g.en?.examples?.[i] ?? de]),
-            exercises: g.en.exercises ?? g.exercises,
+            exercises: applyExercises(g.exercises, g.en),
           }
         : g,
     ),

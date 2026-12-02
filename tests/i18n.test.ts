@@ -48,6 +48,11 @@ describe('localized content', () => {
     expect(localizeBundle(partial, 'en').idVocab[0].de).toBe(bundle.idVocab[0].de);
     expect(bundle.jvVocab.every((v) => v.en)).toBe(true);
     expect(bundle.jvVocab.filter((v) => v.note && !v.noteEn)).toEqual([]);
+    const g = en.grammar.find((x) => x.id === 'verneinung')!;
+    const g0 = bundle.grammar.find((x) => x.id === 'verneinung')!;
+    expect(g.title).toBe('Negation: tidak, bukan, belum, jangan');
+    expect(g.exercises.length).toBe(g0.exercises.length);
+    expect(g.exercises.map((e) => e.type)).toEqual(g0.exercises.map((e) => e.type));
     expect(localizeBundle(bundle, 'de')).toBe(bundle);
   });
   it('does not change ids or card structure between languages', () => {

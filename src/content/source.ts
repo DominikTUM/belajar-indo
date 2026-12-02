@@ -2,7 +2,7 @@
 // Used by the seed script (→ MongoDB) and by tests. NOT imported by the web client.
 import { createHash } from 'node:crypto';
 import { lines } from './helpers.ts';
-import type { ContentBundle, JvEntry, Level, VocabEntry } from './types.ts';
+import type { ContentBundle, GrammarEn, GrammarPoint, JvEntry, Level, VocabEntry } from './types.ts';
 import { A1, A2 } from './data/id/vocab-a.ts';
 import { B1, B2 } from './data/id/vocab-b.ts';
 import { C1 } from './data/id/vocab-c.ts';
@@ -14,6 +14,7 @@ import { GRAMMAR_B } from './data/id/grammar-b.ts';
 import { GRAMMAR_C } from './data/id/grammar-c.ts';
 import { CANDO_ID, READINGS } from './data/id/readings.ts';
 import { JV_A1, JV_A2, JV_B1 } from './data/jv/vocab.ts';
+import { GRAMMAR_A_EN } from './data/en/grammar-a.ts';
 import { JV_A1_EN, JV_A2_EN, JV_B1_EN } from './data/en/vocab-jv.ts';
 import { A1_EN, A2_EN } from './data/en/vocab-a.ts';
 import { B1_EN, B2_EN } from './data/en/vocab-b.ts';
@@ -92,6 +93,21 @@ function parseJv(): JvEntry[] {
   return out;
 }
 
+const GRAMMAR_EN: Record<string, GrammarEn> = { ...GRAMMAR_A_EN };
+
+function withGrammarEn(points: GrammarPoint[]): GrammarPoint[] {
+  for (const id of Object.keys(GRAMMAR_EN)) {
+    if (!points.some((g) => g.id === id)) throw new Error(`English grammar overlay for unknown lesson "${id}"`);
+  }
+  return points.map((g) => {
+    const en = GRAMMAR_EN[g.id];
+    if (!en) return g;
+    if (en.examples && en.examples.length !== g.examples.length) throw new Error(`English grammar "${g.id}": ${en.examples.length} examples, expected ${g.examples.length}`);
+    if (en.ex && en.ex.length !== g.exercises.length) throw new Error(`English grammar "${g.id}": ${en.ex.length} exercises, expected ${g.exercises.length}`);
+    return { ...g, en };
+  });
+}
+
 export function contentVersion(b: Omit<ContentBundle, 'version'>): string {
   return createHash('sha256').update(JSON.stringify(b)).digest('hex').slice(0, 16);
 }
@@ -100,7 +116,7 @@ export function buildBundleFromSource(): ContentBundle {
   const body = {
     idVocab: parseVocab(),
     jvVocab: parseJv(),
-    grammar: [...GRAMMAR_A, ...GRAMMAR_B, ...GRAMMAR_C, ...GRAMMAR_C2, ...GRAMMAR_JV],
+    grammar: withGrammarEn([...GRAMMAR_A, ...GRAMMAR_B, ...GRAMMAR_C, ...GRAMMAR_C2, ...GRAMMAR_JV]),
     readings: [...READINGS, ...READINGS_C2],
     cando: { id: [...CANDO_ID, ...(CANDO_C2.items.length ? [CANDO_C2] : [])], jv: CANDO_JV },
   };

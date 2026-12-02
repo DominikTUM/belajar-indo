@@ -58,15 +58,24 @@ export interface GrammarPoint {
   examples: [string, string][];
   exercises: Exercise[];
   /** English version of the lesson text (optional; the UI falls back to German) */
-  en?: {
-    title: string;
-    summary: string;
-    body: string;
-    /** translations of examples[i][1] */
-    examples?: string[];
-    /** full replacement of `exercises` (same order and shape) */
-    exercises?: Exercise[];
-  };
+  en?: GrammarEn;
+}
+
+/** English text of a lesson. `ex` translates exercises in place (see localize.ts). */
+export interface GrammarEn {
+  title: string;
+  summary: string;
+  body: string;
+  /** translations of examples[i][1] */
+  examples?: string[];
+  /** full replacement of `exercises` (same order and shape) */
+  exercises?: Exercise[];
+  /**
+   * Per-exercise English text, same order as `exercises`. A string replaces the prompt
+   * (`q` for mc/gap, `de` for order/tr). A string[] is [prompt, ...options] and also
+   * replaces the options of an mc exercise (correct option first). '' keeps the German.
+   */
+  ex?: (string | string[])[];
 }
 
 export interface ReadingQuestion {
