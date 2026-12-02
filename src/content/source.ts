@@ -1,0 +1,84 @@
+// Builds the content bundle from the prepared source files in ./data.
+// Used by the seed script (→ MongoDB) and by tests. NOT imported by the web client.
+import { createHash } from 'node:crypto';
+import { lines } from './helpers.ts';
+import type { ContentBundle, JvEntry, Level, VocabEntry } from './types.ts';
+import { A1, A2 } from './data/id/vocab-a.ts';
+import { B1, B2 } from './data/id/vocab-b.ts';
+import { C1 } from './data/id/vocab-c.ts';
+import { C2 } from './data/id/vocab-c2.ts';
+import { GRAMMAR_C2 } from './data/id/grammar-c2.ts';
+import { CANDO_C2, READINGS_C2 } from './data/id/readings-c2.ts';
+import { GRAMMAR_A } from './data/id/grammar-a.ts';
+import { GRAMMAR_B } from './data/id/grammar-b.ts';
+import { GRAMMAR_C } from './data/id/grammar-c.ts';
+import { CANDO_ID, READINGS } from './data/id/readings.ts';
+import { JV_A1, JV_A2, JV_B1 } from './data/jv/vocab.ts';
+import { CANDO_JV, GRAMMAR_JV } from './data/jv/grammar.ts';
+
+const slug = (s: string) => s.toLowerCase().replace(/\s+/g, '_');
+
+function parseVocab(): VocabEntry[] {
+  const out: VocabEntry[] = [];
+  const seen = new Map<string, number>();
+  let order = 0;
+  const src: [Level, string][] = [
+    ['A1', A1],
+    ['A2', A2],
+    ['B1', B1],
+    ['B2', B2],
+    ['C1', C1],
+    ['C2', C2],
+  ];
+  for (const [level, text] of src) {
+    for (const [word, de, pos, ex, exDe, root] of lines(text)) {
+      const base = slug(word);
+      const n = (seen.get(base) ?? 0) + 1;
+      seen.set(base, n);
+      const e: VocabEntry = { id: n === 1 ? base : `${base}~${n}`, word, de, pos, level, order: order++ };
+      if (ex) e.ex = ex;
+      if (exDe) e.exDe = exDe;
+      if (root) e.root = root;
+      out.push(e);
+    }
+  }
+  return out;
+}
+
+function parseJv(): JvEntry[] {
+  const out: JvEntry[] = [];
+  let order = 0;
+  const src: [Level, string][] = [
+    ['A1', JV_A1],
+    ['A2', JV_A2],
+    ['B1', JV_B1],
+  ];
+  const seen = new Set<string>();
+  for (const [level, text] of src) {
+    for (const [ngoko, krama, ki, de, pos, note] of lines(text)) {
+      let id = slug(ngoko);
+      while (seen.has(id)) id += '~';
+      seen.add(id);
+      const e: JvEntry = { id, ngoko, krama: krama === '=' || !krama ? ngoko : krama, de, pos, level, order: order++ };
+      if (ki) e.ki = ki === '=' ? ngoko : ki;
+      if (note) e.note = note;
+      out.push(e);
+    }
+  }
+  return out;
+}
+
+export function contentVersion(b: Omit<ContentBundle, 'version'>): string {
+  return createHash('sha256').update(JSON.stringify(b)).digest('hex').slice(0, 16);
+}
+
+export function buildBundleFromSource(): ContentBundle {
+  const body = {
+    idVocab: parseVocab(),
+    jvVocab: parseJv(),
+    grammar: [...GRAMMAR_A, ...GRAMMAR_B, ...GRAMMAR_C, ...GRAMMAR_C2, ...GRAMMAR_JV],
+    readings: [...READINGS, ...READINGS_C2],
+    cando: { id: [...CANDO_ID, ...(CANDO_C2.items.length ? [CANDO_C2] : [])], jv: CANDO_JV },
+  };
+  return { version: contentVersion(body), ...body };
+}

@@ -1,0 +1,50 @@
+import { BookOpen, BookText, Dumbbell, GraduationCap, Microscope, Library } from 'lucide-react';
+import { useMemo, type ReactNode } from 'react';
+import { Link } from 'react-router';
+import { Card, PageHeader, ProgressBar } from '../../components/ui';
+import { ID_GRAMMAR, ID_VOCAB, READINGS } from '../../content';
+import { useStore } from '../../lib/store';
+
+export function HubTile({ to, icon, title, desc, progress }: { to: string; icon: ReactNode; title: string; desc: string; progress?: [number, number] }) {
+  return (
+    <Link to={to}>
+      <Card className="h-full transition hover:ring-nila-300 dark:hover:ring-nila-700">
+        <div className="flex items-start gap-3">
+          <div className="rounded-xl bg-nila-100 p-2.5 text-nila-700 dark:bg-nila-900/60 dark:text-nila-300">{icon}</div>
+          <div className="min-w-0 flex-1">
+            <div className="font-semibold">{title}</div>
+            <div className="text-sm text-stone-600 dark:text-stone-400">{desc}</div>
+            {progress && (
+              <div className="mt-2 flex items-center gap-2">
+                <ProgressBar value={progress[0]} max={progress[1]} className="flex-1" />
+                <span className="text-xs text-stone-500 tabular-nums">
+                  {progress[0]}/{progress[1]}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      </Card>
+    </Link>
+  );
+}
+
+export function IdHub() {
+  const { cards, kv } = useStore();
+  const vocabStarted = useMemo(() => ID_VOCAB.filter((v) => cards.has(`idv:${v.id}:r`)).length, [cards]);
+  const grammarDone = ID_GRAMMAR.filter((g) => cards.has(`gram:${g.id}`)).length;
+  const readDone = READINGS.filter((r) => (kv.readTexts as string[] | undefined)?.includes(r.id)).length;
+  return (
+    <div>
+      <PageHeader title="Bahasa Indonesia" subtitle="Wortschatz nach Häufigkeit, Grammatik als Muster, Lesen mit Verständnishilfe – A1 bis C1." />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <HubTile to="/id/vocab" icon={<BookText size={22} />} title="Wortschatz" desc="Häufigkeitsliste A1–C1 mit Beispielsätzen und Wortfamilien" progress={[vocabStarted, ID_VOCAB.length]} />
+        <HubTile to="/id/grammar" icon={<BookOpen size={22} />} title="Grammatik" desc="Lektionen mit Erklärungen auf Deutsch und Übungen" progress={[grammarDone, ID_GRAMMAR.length]} />
+        <HubTile to="/id/read" icon={<Library size={22} />} title="Lesen" desc="Gestufte Texte, Wörter antippen zum Nachschlagen" progress={[readDone, READINGS.length]} />
+        <HubTile to="/id/analyze" icon={<Microscope size={22} />} title="Wortanalyse & Wörterbuch" desc="Affixe zerlegen, Wurzel finden, online nachschlagen" />
+        <HubTile to="/practice" icon={<Dumbbell size={22} />} title="Übungen" desc="Quiz, Hören, Diktat, Wortbildung, Satzbau" />
+        <HubTile to="/tests" icon={<GraduationCap size={22} />} title="Niveautests" desc="Prüfe dein Niveau von A1 bis C1" />
+      </div>
+    </div>
+  );
+}

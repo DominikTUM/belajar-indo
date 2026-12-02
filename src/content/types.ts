@@ -1,0 +1,87 @@
+export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
+export type Level = (typeof LEVELS)[number];
+
+export type Lang = 'id' | 'jv';
+
+/** Decks group cards for scheduling and statistics. */
+export type DeckId = 'id-vocab' | 'id-grammar' | 'jv-aksara' | 'jv-vocab' | 'jv-grammar';
+
+export interface VocabEntry {
+  id: string;
+  word: string;
+  de: string;
+  pos: string;
+  level: Level;
+  /** Example sentence (Indonesian) */
+  ex?: string;
+  /** Example translation (German) */
+  exDe?: string;
+  /** Root word if derived (for word families) */
+  root?: string;
+  /** frequency/teaching order (lower = earlier) */
+  order: number;
+}
+
+export interface JvEntry {
+  id: string;
+  ngoko: string;
+  krama: string;
+  /** Krama inggil (honorific, for others) */
+  ki?: string;
+  de: string;
+  pos: string;
+  level: Level;
+  note?: string;
+  order: number;
+}
+
+export type Exercise =
+  | { type: 'gap'; q: string; answers: string[]; hint?: string }
+  | { type: 'mc'; q: string; options: string[]; correct: number; explain?: string }
+  | { type: 'order'; de: string; answer: string }
+  | { type: 'tr'; de: string; answers: string[] };
+
+export interface GrammarPoint {
+  id: string;
+  lang: Lang;
+  level: Level;
+  title: string;
+  summary: string;
+  /** Markdown body (German) */
+  body: string;
+  examples: [string, string][];
+  exercises: Exercise[];
+}
+
+export interface ReadingQuestion {
+  q: string;
+  options: string[];
+  correct: number;
+}
+
+export interface Reading {
+  id: string;
+  level: Level;
+  title: string;
+  titleDe: string;
+  /** Paragraphs of Indonesian text */
+  text: string[];
+  /** Paragraph translations */
+  de: string[];
+  questions: ReadingQuestion[];
+}
+
+export interface CanDo {
+  level: Level;
+  items: string[];
+}
+
+/** All database-backed learning content, delivered to clients as one versioned bundle. */
+export interface ContentBundle {
+  version: string;
+  idVocab: VocabEntry[];
+  jvVocab: JvEntry[];
+  grammar: GrammarPoint[];
+  readings: Reading[];
+  cando: { id: CanDo[]; jv: CanDo[] };
+}
