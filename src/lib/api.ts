@@ -1,3 +1,5 @@
+import { t } from '../i18n';
+
 export class ApiError extends Error {
   status: number;
   constructor(status: number, message: string) {
@@ -26,7 +28,7 @@ export async function api<T = unknown>(path: string, opts: { method?: string; bo
   }
   if (!res.ok) {
     if (res.status === 401 && !path.startsWith('/auth/')) onUnauthorized?.();
-    throw new ApiError(res.status, (data as { error?: string })?.error ?? `Fehler ${res.status}`);
+    throw new ApiError(res.status, (data as { error?: string })?.error ?? t('Fehler {status}', { status: res.status }));
   }
   return data as T;
 }

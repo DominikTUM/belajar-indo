@@ -16,6 +16,9 @@ export interface VocabEntry {
   ex?: string;
   /** Example translation (German) */
   exDe?: string;
+  /** English meaning and example translation (optional; the UI falls back to German) */
+  en?: string;
+  exEn?: string;
   /** Root word if derived (for word families) */
   root?: string;
   /** frequency/teaching order (lower = earlier) */
@@ -32,6 +35,9 @@ export interface JvEntry {
   pos: string;
   level: Level;
   note?: string;
+  /** English meaning and note (optional; the UI falls back to German) */
+  en?: string;
+  noteEn?: string;
   order: number;
 }
 
@@ -51,6 +57,25 @@ export interface GrammarPoint {
   body: string;
   examples: [string, string][];
   exercises: Exercise[];
+  /** English version of the lesson text (optional; the UI falls back to German) */
+  en?: GrammarEn;
+}
+
+/** English text of a lesson. `ex` translates exercises in place (see localize.ts). */
+export interface GrammarEn {
+  title: string;
+  summary: string;
+  body: string;
+  /** translations of examples[i][1] */
+  examples?: string[];
+  /** full replacement of `exercises` (same order and shape) */
+  exercises?: Exercise[];
+  /**
+   * Per-exercise English text, same order as `exercises`. A string replaces the prompt
+   * (`q` for mc/gap, `de` for order/tr). A string[] is [prompt, ...options] and also
+   * replaces the options of an mc exercise (correct option first). '' keeps the German.
+   */
+  ex?: (string | string[])[];
 }
 
 export interface ReadingQuestion {
@@ -68,12 +93,17 @@ export interface Reading {
   text: string[];
   /** Paragraph translations */
   de: string[];
+  /** English title and paragraph translations (optional) */
+  titleEn?: string;
+  en?: string[];
   questions: ReadingQuestion[];
 }
 
 export interface CanDo {
   level: Level;
   items: string[];
+  /** English version of items (optional) */
+  itemsEn?: string[];
 }
 
 /** All database-backed learning content, delivered to clients as one versioned bundle. */

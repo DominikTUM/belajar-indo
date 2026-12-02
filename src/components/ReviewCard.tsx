@@ -19,6 +19,7 @@ import { speak } from '../lib/tts';
 import { useStore } from '../lib/store';
 import { ExerciseView } from './Exercise';
 import { Button, LevelBadge, SpeakButton, cx } from './ui';
+import { t } from '../i18n';
 
 const GRADES: { g: Grade; label: string; cls: string }[] = [
   { g: 1, label: 'Nochmal', cls: 'bg-red-600 hover:bg-red-700' },
@@ -50,7 +51,7 @@ function RatingButtons({ state, onRate, suggested }: { state?: SrsCard; onRate: 
             suggested === g && 'ring-4 ring-offset-2 ring-nila-300 ring-offset-white dark:ring-offset-stone-900',
           )}
         >
-          <span className="text-sm font-semibold">{label}</span>
+          <span className="text-sm font-semibold">{t(label)}</span>
           <span className="text-[11px] opacity-85">{formatInterval(intervals[g])}</span>
         </button>
       ))}
@@ -71,7 +72,7 @@ function RevealButton({ onClick }: { onClick: () => void }) {
   }, [onClick]);
   return (
     <Button size="lg" className="w-full" onClick={onClick}>
-      Aufdecken
+      {t("Aufdecken")}
     </Button>
   );
 }
@@ -110,8 +111,8 @@ function TypedAnswer({
           disabled={!!verdict}
           onChange={(e) => setInput(e.target.value)}
           placeholder={placeholder}
-          autoCapitalize="off"
-          autoCorrect="off"
+          autoCapitalize={t("off")}
+          autoCorrect={t("off")}
           autoComplete="off"
           spellCheck={false}
           className={cx(
@@ -125,10 +126,10 @@ function TypedAnswer({
         {!verdict && (
           <div className="mt-3 flex gap-2">
             <Button type="submit" size="lg" className="flex-1">
-              Prüfen
+              {t("Prüfen")}
             </Button>
             <Button type="button" size="lg" variant="secondary" onClick={() => setVerdict('wrong')}>
-              Weiß nicht
+              {t("Weiß nicht")}
             </Button>
           </div>
         )}
@@ -143,7 +144,7 @@ function TypedAnswer({
               verdict === 'wrong' && 'bg-red-50 text-red-800 dark:bg-red-950/40 dark:text-red-300',
             )}
           >
-            {verdict === 'correct' ? 'Richtig!' : verdict === 'close' ? 'Fast – kleiner Tippfehler.' : 'Nicht ganz.'}
+            {verdict === 'correct' ? t("Richtig!") : verdict === 'close' ? t("Fast – kleiner Tippfehler.") : t("Nicht ganz.")}
           </div>
           {solution}
           <RatingButtons state={state} onRate={onRate} suggested={suggested} />
@@ -210,7 +211,7 @@ export function ReviewCard({ def, state, onRate }: { def: CardDef; state?: SrsCa
           <div className="text-xl">{v.de}</div>
           <div className="flex items-center justify-center gap-2 text-xs text-stone-500">
             <LevelBadge level={v.level} /> {v.pos}
-            {v.root && v.root !== v.word && <span>· Wurzel: <b>{v.root}</b></span>}
+            {v.root && v.root !== v.word && <span>{t("· Wurzel:")} <b>{v.root}</b></span>}
           </div>
           {v.ex && (
             <div className="rounded-xl bg-soga-100/60 p-3 text-left dark:bg-stone-800/60">
@@ -223,7 +224,7 @@ export function ReviewCard({ def, state, onRate }: { def: CardDef; state?: SrsCa
           )}
           {fam.length > 0 && (
             <div className="text-left text-sm">
-              <div className="mb-1 text-xs font-medium text-stone-500 uppercase">Wortfamilie</div>
+              <div className="mb-1 text-xs font-medium text-stone-500 uppercase">{t("Wortfamilie")}</div>
               <div className="flex flex-wrap gap-1.5">
                 {fam.map((f) => (
                   <span key={f.id} className="rounded-lg bg-nila-50 px-2 py-0.5 dark:bg-nila-950/60">
@@ -240,7 +241,7 @@ export function ReviewCard({ def, state, onRate }: { def: CardDef; state?: SrsCa
           <Flash
             front={
               <>
-                <Kind>Indonesisch → Deutsch</Kind>
+                <Kind>{t("Indonesisch → Deutsch")}</Kind>
                 <AutoSpeak text={v.word} enabled={autoplay} />
                 <Big>
                   <span className="inline-flex items-center gap-2">
@@ -256,12 +257,12 @@ export function ReviewCard({ def, state, onRate }: { def: CardDef; state?: SrsCa
         );
       return (
         <div>
-          <Kind>Deutsch → Indonesisch</Kind>
+          <Kind>{t("Deutsch → Indonesisch")}</Kind>
           <div className="mb-1 text-center text-2xl font-semibold">{v.de}</div>
           <div className="mb-5 text-center text-xs text-stone-500">{v.pos}</div>
           <TypedAnswer
             accepted={[v.word]}
-            placeholder="Indonesisch …"
+            placeholder={t("Indonesisch …")}
             state={state}
             onRate={onRate}
             solution={<SpeakOnMount text={v.word} enabled={autoplay}>{back}</SpeakOnMount>}
@@ -280,9 +281,9 @@ export function ReviewCard({ def, state, onRate }: { def: CardDef; state?: SrsCa
           <div className="grid grid-cols-3 gap-2 text-center text-sm">
             {(
               [
-                ['Ngoko', v.ngoko],
-                ['Krama', v.krama],
-                ['Krama inggil', v.ki ?? '–'],
+                [t("Ngoko"), v.ngoko],
+                [t("Krama"), v.krama],
+                [t("Krama inggil"), v.ki ?? '–'],
               ] as const
             ).map(([label, w]) => (
               <div key={label} className="rounded-xl bg-stone-100 p-2 dark:bg-stone-800">
@@ -300,7 +301,7 @@ export function ReviewCard({ def, state, onRate }: { def: CardDef; state?: SrsCa
           <Flash
             front={
               <>
-                <Kind>Javanisch (ngoko) → Deutsch</Kind>
+                <Kind>{t("Javanisch (ngoko) → Deutsch")}</Kind>
                 <Big>{v.ngoko}</Big>
                 <div className="aksara mt-1 text-center text-2xl text-stone-500">{toAksara(v.ngoko, { eAsTaling: settings.eAsTaling })}</div>
               </>
@@ -313,10 +314,10 @@ export function ReviewCard({ def, state, onRate }: { def: CardDef; state?: SrsCa
       const isKi = def.kind === 'jv-ki';
       return (
         <div>
-          <Kind>{isKi ? 'Krama inggil (für Respektspersonen)' : 'Ngoko → Krama'}</Kind>
+          <Kind>{isKi ? t("Krama inggil (für Respektspersonen)") : t("Ngoko → Krama")}</Kind>
           <div className="mb-1 text-center text-3xl font-bold">{v.ngoko}</div>
           <div className="mb-5 text-center text-stone-600 dark:text-stone-400">„{v.de}“</div>
-          <TypedAnswer accepted={[isKi ? v.ki! : v.krama]} placeholder={isKi ? 'Krama inggil …' : 'Krama …'} state={state} onRate={onRate} solution={table} />
+          <TypedAnswer accepted={[isKi ? v.ki! : v.krama]} placeholder={isKi ? t("Krama inggil …") : t("Krama …")} state={state} onRate={onRate} solution={table} />
         </div>
       );
     }
@@ -337,9 +338,9 @@ export function ReviewCard({ def, state, onRate }: { def: CardDef; state?: SrsCa
       const glyph = toAksara(def.ref, { eAsTaling: settings.eAsTaling });
       return (
         <div>
-          <Kind>Aksara lesen</Kind>
+          <Kind>{t("Aksara lesen")}</Kind>
           <div className="aksara mb-6 text-center text-5xl">{glyph}</div>
-          <TypedAnswer accepted={[def.ref]} placeholder="lateinisch …" state={state} onRate={onRate} solution={<div className="text-center text-2xl font-semibold">{def.ref}</div>} />
+          <TypedAnswer accepted={[def.ref]} placeholder={t("lateinisch …")} state={state} onRate={onRate} solution={<div className="text-center text-2xl font-semibold">{def.ref}</div>} />
         </div>
       );
     }
@@ -352,7 +353,7 @@ export function ReviewCard({ def, state, onRate }: { def: CardDef; state?: SrsCa
         <Flash
           front={
             <>
-              <Kind>Wörterbuch · {lang === 'id' ? 'Indonesisch' : 'Javanisch'}</Kind>
+              <Kind>{t("Wörterbuch ·")} {lang === 'id' ? t("Indonesisch") : t("Javanisch")}</Kind>
               <AutoSpeak text={word} lang={lang as 'id' | 'jv'} enabled={autoplay && lang === 'id'} />
               <Big>
                 <span className="inline-flex items-center gap-2">
@@ -366,7 +367,7 @@ export function ReviewCard({ def, state, onRate }: { def: CardDef; state?: SrsCa
               <div className="text-lg">{w?.meaning ?? '—'}</div>
               {w?.pos && <div className="text-xs text-stone-500">{w.pos}</div>}
               {w?.example && <div className="text-sm text-stone-600 italic dark:text-stone-400">{w.example}</div>}
-              <div className="text-[11px] text-stone-400">Quelle: Wiktionary (EN)</div>
+              <div className="text-[11px] text-stone-400">{t("Quelle: Wiktionary (EN)")}</div>
             </div>
           }
           state={state}
@@ -398,13 +399,13 @@ function SpeakOnMount({ text, enabled, children }: { text: string; enabled: bool
 
 function GrammarReview({ gid, onRate, lang }: { gid: string; onRate: (g: Grade) => void; lang: 'id' | 'jv' }) {
   const g = GRAMMAR_BY_ID.get(gid)!;
-  const q = useMemo<Question>(() => ({ ...sample(g.exercises, 1)[0], section: `Grammatik · ${g.title}` }), [g]);
+  const q = useMemo<Question>(() => ({ ...sample(g.exercises, 1)[0], section: t('Grammatik · {title}', { title: g.title }) }), [g]);
   return (
     <div>
       <AutoGraded q={q} onRate={onRate} lang={lang} />
       <div className="mt-3 text-right text-xs">
         <Link to={`/${lang}/grammar/${g.id}`} className="text-nila-700 hover:underline dark:text-nila-300">
-          Lektion ansehen →
+          {t("Lektion ansehen →")}
         </Link>
       </div>
     </div>
@@ -427,10 +428,10 @@ function AksaraMC({
     const others = shuffle(pool.filter((p) => p.latin !== it.latin && p.glyph !== it.glyph)).slice(0, 3);
     if (reverse) {
       const options = shuffle([it.glyph, ...others.map((o) => o.glyph)]);
-      return { type: 'mc', q: `Welches Zeichen ist „${it.latin}“?`, options, correct: options.indexOf(it.glyph), bigClass: 'aksara', section: 'Aksara schreiben' } as Question;
+      return { type: 'mc', q: t('Welches Zeichen ist „{latin}“?', { latin: it.latin }), options, correct: options.indexOf(it.glyph), bigClass: 'aksara', section: t('Aksara schreiben') } as Question;
     }
     const options = shuffle([it.latin, ...others.map((o) => o.latin)]);
-    return { type: 'mc', q: 'Wie liest man das?', options, correct: options.indexOf(it.latin), big: it.glyph, bigClass: 'aksara', section: it.name ? `Aksara · ${it.name}` : 'Aksara lesen', explain: it.note } as Question;
+    return { type: 'mc', q: t('Wie liest man das?'), options, correct: options.indexOf(it.latin), big: it.glyph, bigClass: 'aksara', section: it.name ? t('Aksara · {name}', { name: it.name }) : t('Aksara lesen'), explain: it.note ? t(it.note) : undefined } as Question;
   }, [it, reverse, pool]);
   return <AutoGraded q={q} onRate={onRate} lang="jv" />;
 }

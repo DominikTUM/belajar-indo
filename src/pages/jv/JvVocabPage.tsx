@@ -6,6 +6,7 @@ import { toAksara } from '../../lib/aksara';
 import { stageOf } from '../../lib/srs';
 import { useStore } from '../../lib/store';
 import { normalize } from '../../lib/text';
+import { t } from '../../i18n';
 
 export function JvVocabPage() {
   const { cards, introduce, settings, customWords } = useStore();
@@ -25,7 +26,7 @@ export function JvVocabPage() {
 
   return (
     <div>
-      <PageHeader back="/jv" title="Javanischer Wortschatz" subtitle="Jedes Wort mit Ngoko (vertraut), Krama (höflich) und Krama inggil (ehrend, für andere)." />
+      <PageHeader back="/jv" title={t("Javanischer Wortschatz")} subtitle={t("Jedes Wort mit Ngoko (vertraut), Krama (höflich) und Krama inggil (ehrend, für andere).")} />
       <div className="mb-4 space-y-3">
         <LevelPicker value={levels} onChange={setLevels} levels={['A1', 'A2', 'B1']} />
         <div className="flex flex-wrap items-center gap-2">
@@ -34,16 +35,16 @@ export function JvVocabPage() {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Suchen…"
+              placeholder={t("Suchen…")}
               className="w-full rounded-xl bg-white py-2 pr-3 pl-9 ring-1 ring-stone-300 outline-none focus:ring-2 focus:ring-nila-500 dark:bg-stone-900 dark:ring-stone-700"
             />
           </div>
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={showAksara} onChange={(e) => setShowAksara(e.target.checked)} /> Aksara zeigen
+            <input type="checkbox" checked={showAksara} onChange={(e) => setShowAksara(e.target.checked)} /> {t("Aksara zeigen")}
           </label>
           {notStarted.length > 0 && (
             <Button size="sm" variant="secondary" onClick={() => introduce(notStarted.slice(0, 15).map((v) => CARD_BY_ID.get(`jv:${v.id}:r`)!))}>
-              Nächste 15 lernen
+              {t("Nächste 15 lernen")}
             </Button>
           )}
         </div>
@@ -53,10 +54,10 @@ export function JvVocabPage() {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-stone-200 text-left text-xs text-stone-500 uppercase dark:border-stone-800">
-              <th className="px-3 py-2">Deutsch</th>
-              <th className="px-3 py-2">Ngoko</th>
-              <th className="px-3 py-2">Krama</th>
-              <th className="px-3 py-2">Krama inggil</th>
+              <th className="px-3 py-2">{t("Deutsch")}</th>
+              <th className="px-3 py-2">{t("Ngoko")}</th>
+              <th className="px-3 py-2">{t("Krama")}</th>
+              <th className="px-3 py-2">{t("Krama inggil")}</th>
               <th className="px-3 py-2" />
             </tr>
           </thead>
@@ -97,7 +98,7 @@ export function JvVocabPage() {
 
       {mine.length > 0 && (
         <>
-          <h2 className="mt-6 mb-2 font-semibold">Aus dem Wörterbuch hinzugefügt</h2>
+          <h2 className="mt-6 mb-2 font-semibold">{t("Aus dem Wörterbuch hinzugefügt")}</h2>
           <Card className="divide-y divide-stone-100 p-0 dark:divide-stone-800">
             {mine.map((w) => (
               <div key={w.word} className="px-4 py-2">

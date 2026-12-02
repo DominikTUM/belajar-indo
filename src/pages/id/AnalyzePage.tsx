@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Card, PageHeader, Tabs } from '../../components/ui';
 import { WordInfo } from '../../components/WordInfo';
 import { AFFIX_INFO } from '../../lib/morph';
+import { t } from '../../i18n';
 
 const EXAMPLES = ['mempertimbangkan', 'kesehatan', 'pembelian', 'diperbaiki', 'berjalan-jalan', 'ketinggalan', 'pengiriman', 'rumahnya'];
 
@@ -13,7 +14,7 @@ export function AnalyzePage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <PageHeader back="/id" title="Wortanalyse & Wörterbuch" subtitle="Gib ein Wort ein – die App zerlegt Affixe, findet die Wurzel und schlägt online nach (Wiktionary, gecacht)." />
+      <PageHeader back="/id" title={t("Wortanalyse & Wörterbuch")} subtitle={t("Gib ein Wort ein – die App zerlegt Affixe, findet die Wurzel und schlägt online nach (Wiktionary, gecacht).")} />
       <Tabs
         value={lang}
         onChange={(l) => {
@@ -21,8 +22,8 @@ export function AnalyzePage() {
           setWord('');
         }}
         tabs={[
-          { id: 'id', label: 'Indonesisch' },
-          { id: 'jv', label: 'Javanisch' },
+          { id: 'id', label: t("Indonesisch") },
+          { id: 'jv', label: t("Javanisch") },
         ]}
       />
       <form
@@ -36,8 +37,8 @@ export function AnalyzePage() {
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={lang === 'id' ? 'z. B. mempertimbangkan' : 'z. B. tindak'}
-          autoCapitalize="off"
+          placeholder={lang === 'id' ? t("z. B. mempertimbangkan") : t("z. B. tindak")}
+          autoCapitalize={t("off")}
           className="w-full rounded-xl bg-white py-3 pr-3 pl-10 text-lg ring-1 ring-stone-300 outline-none focus:ring-2 focus:ring-nila-500 dark:bg-stone-900 dark:ring-stone-700"
         />
       </form>
@@ -63,12 +64,12 @@ export function AnalyzePage() {
               ))}
             </div>
             <Card>
-              <div className="mb-2 font-semibold">Affix-Übersicht</div>
+              <div className="mb-2 font-semibold">{t("Affix-Übersicht")}</div>
               <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                 {Object.entries(AFFIX_INFO).map(([a, d]) => (
                   <div key={a} className="contents">
                     <dt className="font-semibold text-nila-800 dark:text-nila-300">{a}</dt>
-                    <dd className="text-stone-700 dark:text-stone-300">{d}</dd>
+                    <dd className="text-stone-700 dark:text-stone-300">{t(d)}</dd>
                   </div>
                 ))}
               </dl>

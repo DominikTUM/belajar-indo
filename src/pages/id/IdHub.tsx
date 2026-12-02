@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { Card, PageHeader, ProgressBar } from '../../components/ui';
 import { ID_GRAMMAR, ID_VOCAB, READINGS } from '../../content';
 import { useStore } from '../../lib/store';
+import { t } from '../../i18n';
 
 export function HubTile({ to, icon, title, desc, progress }: { to: string; icon: ReactNode; title: string; desc: string; progress?: [number, number] }) {
   return (
@@ -36,14 +37,14 @@ export function IdHub() {
   const readDone = READINGS.filter((r) => (kv.readTexts as string[] | undefined)?.includes(r.id)).length;
   return (
     <div>
-      <PageHeader title="Bahasa Indonesia" subtitle="Wortschatz nach Häufigkeit, Grammatik als Muster, Lesen mit Verständnishilfe – A1 bis C1." />
+      <PageHeader title={t("Bahasa Indonesia")} subtitle={t("Wortschatz nach Häufigkeit, Grammatik als Muster, Lesen mit Verständnishilfe – A1 bis C1.")} />
       <div className="grid gap-3 sm:grid-cols-2">
-        <HubTile to="/id/vocab" icon={<BookText size={22} />} title="Wortschatz" desc="Häufigkeitsliste A1–C1 mit Beispielsätzen und Wortfamilien" progress={[vocabStarted, ID_VOCAB.length]} />
-        <HubTile to="/id/grammar" icon={<BookOpen size={22} />} title="Grammatik" desc="Lektionen mit Erklärungen auf Deutsch und Übungen" progress={[grammarDone, ID_GRAMMAR.length]} />
-        <HubTile to="/id/read" icon={<Library size={22} />} title="Lesen" desc="Gestufte Texte, Wörter antippen zum Nachschlagen" progress={[readDone, READINGS.length]} />
-        <HubTile to="/id/analyze" icon={<Microscope size={22} />} title="Wortanalyse & Wörterbuch" desc="Affixe zerlegen, Wurzel finden, online nachschlagen" />
-        <HubTile to="/practice" icon={<Dumbbell size={22} />} title="Übungen" desc="Quiz, Hören, Diktat, Wortbildung, Satzbau" />
-        <HubTile to="/tests" icon={<GraduationCap size={22} />} title="Niveautests" desc="Prüfe dein Niveau von A1 bis C1" />
+        <HubTile to="/id/vocab" icon={<BookText size={22} />} title={t("Wortschatz")} desc={t("Häufigkeitsliste A1–C1 mit Beispielsätzen und Wortfamilien")} progress={[vocabStarted, ID_VOCAB.length]} />
+        <HubTile to="/id/grammar" icon={<BookOpen size={22} />} title={t("Grammatik")} desc={t("Lektionen mit Erklärungen auf Deutsch und Übungen")} progress={[grammarDone, ID_GRAMMAR.length]} />
+        <HubTile to="/id/read" icon={<Library size={22} />} title={t("Lesen")} desc={t("Gestufte Texte, Wörter antippen zum Nachschlagen")} progress={[readDone, READINGS.length]} />
+        <HubTile to="/id/analyze" icon={<Microscope size={22} />} title={t("Wortanalyse & Wörterbuch")} desc={t("Affixe zerlegen, Wurzel finden, online nachschlagen")} />
+        <HubTile to="/practice" icon={<Dumbbell size={22} />} title={t("Übungen")} desc={t("Quiz, Hören, Diktat, Wortbildung, Satzbau")} />
+        <HubTile to="/tests" icon={<GraduationCap size={22} />} title={t("Niveautests")} desc={t("Prüfe dein Niveau von A1 bis C1")} />
       </div>
     </div>
   );

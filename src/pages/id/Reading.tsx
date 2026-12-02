@@ -12,18 +12,19 @@ import { useStore } from '../../lib/store';
 import { shuffle, tokenize } from '../../lib/text';
 import { speak, stopSpeaking } from '../../lib/tts';
 import { cx } from '../../components/ui';
+import { t } from '../../i18n';
 
 export function ReadingList() {
   const { kv } = useStore();
   const read = (kv.readTexts as string[] | undefined) ?? [];
   return (
     <div>
-      <PageHeader back="/id" title="Lesen" subtitle="Tippe auf ein Wort, um Bedeutung, Wurzel und Affixe zu sehen. Unbekannte Wörter kannst du direkt lernen." />
+      <PageHeader back="/id" title={t("Lesen")} subtitle={t("Tippe auf ein Wort, um Bedeutung, Wurzel und Affixe zu sehen. Unbekannte Wörter kannst du direkt lernen.")} />
       <div className="space-y-5">
         {LEVELS.map((l) => (
           <section key={l}>
             <h2 className="mb-2 flex items-center gap-2 font-semibold">
-              <LevelBadge level={l as Level} /> Niveau {l}
+              <LevelBadge level={l as Level} /> {t("Niveau")} {l}
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {READINGS.filter((r) => r.level === l).map((r) => (
@@ -80,7 +81,7 @@ export function ReadingPage() {
     return m;
   }, [r, cards]);
 
-  if (!r) return <Card>Text nicht gefunden.</Card>;
+  if (!r) return <Card>{t("Text nicht gefunden.")}</Card>;
   const read = (kv.readTexts as string[] | undefined) ?? [];
 
   const playAll = () => {
@@ -105,11 +106,11 @@ export function ReadingPage() {
         }
         actions={
           <>
-            <Button variant="secondary" size="sm" onClick={playAll} aria-label="Vorlesen">
+            <Button variant="secondary" size="sm" onClick={playAll} aria-label={t("Vorlesen")}>
               {playing ? <Square size={16} /> : <Play size={16} />}
             </Button>
-            <Button variant="secondary" size="sm" onClick={() => setShowDe(!showDe)} aria-label="Übersetzung">
-              {showDe ? <EyeOff size={16} /> : <Eye size={16} />} DE
+            <Button variant="secondary" size="sm" onClick={() => setShowDe(!showDe)} aria-label={t("Übersetzung")}>
+              {showDe ? <EyeOff size={16} /> : <Eye size={16} />} {t("DE")}
             </Button>
           </>
         }
@@ -141,10 +142,10 @@ export function ReadingPage() {
         ))}
       </Card>
       <p className="mt-2 text-xs text-stone-500">
-        Gepunktet unterstrichen = nicht im App-Wortschatz (wird online nachgeschlagen) · gelb = gerade in Arbeit
+        {t("Gepunktet unterstrichen = nicht im App-Wortschatz (wird online nachgeschlagen) · gelb = gerade in Arbeit")}
       </p>
 
-      <h2 className="mt-6 mb-2 font-semibold">Verständnisfragen</h2>
+      <h2 className="mt-6 mb-2 font-semibold">{t("Verständnisfragen")}</h2>
       {quiz ? (
         <QuizRunner
           questions={questions}
@@ -155,8 +156,8 @@ export function ReadingPage() {
         />
       ) : (
         <Card className="flex items-center justify-between gap-3">
-          <span className="text-sm text-stone-600 dark:text-stone-400">{r.questions.length} Fragen zum Text</span>
-          <Button onClick={() => setQuiz(true)}>Fragen beantworten</Button>
+          <span className="text-sm text-stone-600 dark:text-stone-400">{r.questions.length} {t("Fragen zum Text")}</span>
+          <Button onClick={() => setQuiz(true)}>{t("Fragen beantworten")}</Button>
         </Card>
       )}
 

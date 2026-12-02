@@ -9,6 +9,7 @@ import { useStore } from '../lib/store';
 import { todayKey } from '../lib/text';
 import { computeStreak } from './Dashboard';
 import { bestTest } from './TestPages';
+import { localeTag, t } from '../i18n';
 
 const STAGES: Stage[] = ['new', 'learning', 'young', 'mature'];
 const STAGE_NAMES = ['neu', 'lernend', 'jung', 'gefestigt'];
@@ -72,13 +73,13 @@ export function ProgressPage() {
       start.setHours(0, 0, 0, 0);
       let n = 0;
       for (const c of cards.values()) {
-        const t = c.state.dueAt.getTime();
-        if ((i === 0 && t <= d.getTime()) || (t >= start.getTime() && t <= d.getTime())) n++;
+        const ts_ = c.state.dueAt.getTime();
+        if ((i === 0 && ts_ <= d.getTime()) || (ts_ >= start.getTime() && ts_ <= d.getTime())) n++;
       }
       out.push({
-        label: i === 0 ? 'heute' : d.toLocaleDateString('de-DE', { weekday: 'short' }).slice(0, 2),
+        label: i === 0 ? t('heute') : d.toLocaleDateString(localeTag(), { weekday: 'short' }).slice(0, 2),
         value: n,
-        title: d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'short' }),
+        title: d.toLocaleDateString(localeTag(), { weekday: 'long', day: 'numeric', month: 'short' }),
       });
     }
     return out;
@@ -100,31 +101,31 @@ export function ProgressPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Fortschritt" subtitle="Dein Lernstand in allen Bereichen." />
+      <PageHeader title={t("Fortschritt")} subtitle={t("Dein Lernstand in allen Bereichen.")} />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="Serie" value={computeStreak(days)} hint="Tage am Stück" />
-        <Stat label="Wiederholungen" value={totalReviews} hint="insgesamt" />
-        <Stat label="Letzte 30 Tage" value={last30.n} hint={`${last30.pct} % gewusst`} />
-        <Stat label="Tests bestanden" value={results.filter((r) => r.kind === 'test' && r.score / r.total >= PASS_MARK).map((r) => r.ref).filter((v, i, a) => a.indexOf(v) === i).length} />
+        <Stat label={t("Serie")} value={computeStreak(days)} hint={t("Tage am Stück")} />
+        <Stat label={t("Wiederholungen")} value={totalReviews} hint={t("insgesamt")} />
+        <Stat label={t("Letzte 30 Tage")} value={last30.n} hint={t("{pct} % gewusst", { pct: last30.pct })} />
+        <Stat label={t("Tests bestanden")} value={results.filter((r) => r.kind === 'test' && r.score / r.total >= PASS_MARK).map((r) => r.ref).filter((v, i, a) => a.indexOf(v) === i).length} />
       </div>
 
       <Card>
-        <div className="mb-3 font-semibold">Aktivität</div>
+        <div className="mb-3 font-semibold">{t("Aktivität")}</div>
         <Heatmap days={days} weeks={26} />
       </Card>
 
       <Card>
-        <div className="mb-3 font-semibold">Fällige Wiederholungen (nächste 14 Tage)</div>
-        <Bars data={forecast} unit=" Karten" />
+        <div className="mb-3 font-semibold">{t("Fällige Wiederholungen (nächste 14 Tage)")}</div>
+        <Bars data={forecast} unit={t(" Karten")} />
       </Card>
 
       <Card>
-        <div className="mb-4 font-semibold">Karten nach Lernstand</div>
+        <div className="mb-4 font-semibold">{t("Karten nach Lernstand")}</div>
         <div className="space-y-5">
           {deckStages.map((d) => (
             <div key={d.id}>
-              <div className="mb-1.5 text-sm font-medium">{d.name}</div>
+              <div className="mb-1.5 text-sm font-medium">{t(d.name)}</div>
               <StageBar
                 total={d.total}
                 parts={STAGES.map((s, i) => ({ label: STAGE_NAMES[i], value: d.counts[s] }))}
@@ -135,21 +136,21 @@ export function ProgressPage() {
       </Card>
 
       <Card>
-        <div className="mb-3 font-semibold">Indonesisch nach Niveau</div>
+        <div className="mb-3 font-semibold">{t("Indonesisch nach Niveau")}</div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="text-left text-xs text-stone-500 uppercase">
-                <th className="py-1 pr-3">Niveau</th>
-                <th className="py-1 pr-3">Wortschatz gelernt</th>
-                <th className="py-1 pr-3">Grammatik</th>
-                <th className="py-1">Test</th>
+                <th className="py-1 pr-3">{t("Niveau")}</th>
+                <th className="py-1 pr-3">{t("Wortschatz gelernt")}</th>
+                <th className="py-1 pr-3">{t("Grammatik")}</th>
+                <th className="py-1">{t("Test")}</th>
               </tr>
             </thead>
             <tbody>
               {vocabByLevel.map((r) => {
-                const t = bestTest(results, 'id', r.level);
-                const pct = t ? Math.round((t.score / t.total) * 100) : null;
+                const bt = bestTest(results, 'id', r.level);
+                const pct = bt ? Math.round((bt.score / bt.total) * 100) : null;
                 return (
                   <tr key={r.level} className="border-t border-stone-100 dark:border-stone-800">
                     <td className="py-2 pr-3">
@@ -178,11 +179,11 @@ export function ProgressPage() {
       </Card>
 
       <Card>
-        <div className="mb-3 font-semibold">Javanisch nach Niveau</div>
+        <div className="mb-3 font-semibold">{t("Javanisch nach Niveau")}</div>
         <table className="w-full text-sm">
           <tbody>
             {jvByLevel.map((r) => {
-              const t = TEST_LEVELS.jv.includes(r.level) ? bestTest(results, 'jv', r.level) : null;
+              const bt = TEST_LEVELS.jv.includes(r.level) ? bestTest(results, 'jv', r.level) : null;
               return (
                 <tr key={r.level} className="border-t border-stone-100 first:border-0 dark:border-stone-800">
                   <td className="py-2 pr-3">
@@ -192,14 +193,14 @@ export function ProgressPage() {
                     <div className="flex items-center gap-2">
                       <ProgressBar value={r.known} max={r.total} className="w-24" />
                       <span className="tabular-nums">
-                        {r.known}/{r.total} Wörter
+                        {r.known}/{r.total} {t("Wörter")}
                       </span>
                     </div>
                   </td>
                   <td className="py-2 pr-3 tabular-nums">
-                    {r.gDone}/{r.gTotal} Lektionen
+                    {r.gDone}/{r.gTotal} {t("Lektionen")}
                   </td>
-                  <td className="py-2 tabular-nums">{t ? `${Math.round((t.score / t.total) * 100)} %` : '–'}</td>
+                  <td className="py-2 tabular-nums">{bt ? `${Math.round((bt.score / bt.total) * 100)} %` : '–'}</td>
                 </tr>
               );
             })}
@@ -208,12 +209,12 @@ export function ProgressPage() {
       </Card>
 
       {[
-        { title: 'Kann-Beschreibungen · Indonesisch', lang: 'id', list: CANDO_ID },
-        { title: 'Kann-Beschreibungen · Javanisch', lang: 'jv', list: CANDO_JV },
+        { title: t("Kann-Beschreibungen · Indonesisch"), lang: 'id', list: CANDO_ID },
+        { title: t("Kann-Beschreibungen · Javanisch"), lang: 'jv', list: CANDO_JV },
       ].map((block) => (
         <Card key={block.lang}>
           <div className="mb-1 font-semibold">{block.title}</div>
-          <p className="mb-3 text-sm text-stone-600 dark:text-stone-400">Hake ab, was du dir zutraust – angelehnt an den Gemeinsamen Europäischen Referenzrahmen (GER).</p>
+          <p className="mb-3 text-sm text-stone-600 dark:text-stone-400">{t("Hake ab, was du dir zutraust – angelehnt an den Gemeinsamen Europäischen Referenzrahmen (GER).")}</p>
           <div className="space-y-4">
             {block.list.map((c) => {
               const done = c.items.filter((_, i) => cando.includes(`${block.lang}:${c.level}:${i}`)).length;

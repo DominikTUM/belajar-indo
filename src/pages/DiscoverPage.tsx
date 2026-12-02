@@ -5,6 +5,7 @@ import type { DictEntry } from '../components/WordInfo';
 import { customCardDef, customCardId, ID_DICT, JV_VOCAB } from '../content';
 import { api } from '../lib/api';
 import { useStore } from '../lib/store';
+import { t } from '../i18n';
 
 export function DiscoverPage() {
   const { customWords, addCustomWord, introduce, cards } = useStore();
@@ -58,15 +59,15 @@ export function DiscoverPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <PageHeader
-        title="Entdecken"
-        subtitle="Zufällige Wörter aus dem Online-Wörterbuch (Wiktionary). Gefällt dir ein Wort, nimm es in deine Karten auf. Abgerufene Einträge werden auf dem Server zwischengespeichert."
+        title={t("Entdecken")}
+        subtitle={t("Zufällige Wörter aus dem Online-Wörterbuch (Wiktionary). Gefällt dir ein Wort, nimm es in deine Karten auf. Abgerufene Einträge werden auf dem Server zwischengespeichert.")}
       />
       <Tabs
         value={lang}
         onChange={setLang}
         tabs={[
-          { id: 'id', label: 'Indonesisch' },
-          { id: 'jv', label: 'Javanisch' },
+          { id: 'id', label: t("Indonesisch") },
+          { id: 'jv', label: t("Javanisch") },
         ]}
       />
       <Card className="min-h-56 p-6">
@@ -81,7 +82,7 @@ export function DiscoverPage() {
             <div className="flex items-center gap-2">
               <span className="text-4xl font-bold">{entry.word}</span>
               <SpeakButton text={entry.word} lang={lang} size={22} />
-              <a href={entry.url} target="_blank" rel="noreferrer" className="ml-auto text-stone-400 hover:text-nila-600" aria-label="Auf Wiktionary öffnen">
+              <a href={entry.url} target="_blank" rel="noreferrer" className="ml-auto text-stone-400 hover:text-nila-600" aria-label={t("Auf Wiktionary öffnen")}>
                 <ExternalLink size={18} />
               </a>
             </div>
@@ -102,23 +103,23 @@ export function DiscoverPage() {
             ))}
             <div className="flex gap-2 pt-2">
               <Button onClick={() => add(entry)} disabled={added(entry)} variant={added(entry) ? 'secondary' : 'success'}>
-                <Plus size={16} /> {added(entry) ? 'In deinen Karten' : 'Lernen'}
+                <Plus size={16} /> {added(entry) ? t("In deinen Karten") : t("Lernen")}
               </Button>
               <Button variant="secondary" onClick={() => next()} disabled={busy}>
-                {busy ? <Loader2 className="animate-spin" size={16} /> : <Shuffle size={16} />} Nächstes Wort
+                {busy ? <Loader2 className="animate-spin" size={16} /> : <Shuffle size={16} />} {t("Nächstes Wort")}
               </Button>
             </div>
           </div>
         )}
       </Card>
       <p className="mt-2 text-xs text-stone-500">
-        Bedeutungen auf Englisch · Quelle: en.wiktionary.org (CC BY-SA)
-        {stats && ` · ${stats.lemmas} Stichwörter lokal bekannt, ${stats.cached} Einträge gecacht`}
+        {t("Bedeutungen auf Englisch · Quelle: en.wiktionary.org (CC BY-SA)")}
+        {stats && t(" · {lemmas} Stichwörter lokal bekannt, {cached} Einträge gecacht", { lemmas: stats.lemmas, cached: stats.cached })}
       </p>
 
       {history.length > 1 && (
         <>
-          <h2 className="mt-6 mb-2 font-semibold">Zuletzt angesehen</h2>
+          <h2 className="mt-6 mb-2 font-semibold">{t("Zuletzt angesehen")}</h2>
           <Card className="divide-y divide-stone-100 p-0 dark:divide-stone-800">
             {history.slice(1).map((h) => (
               <div key={h.word} className="flex items-center gap-2 px-4 py-2">

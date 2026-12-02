@@ -20,8 +20,14 @@ import { ProgressPage } from './pages/ProgressPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { AccountPage } from './pages/AccountPage';
 import { JournalPage } from './pages/JournalPage';
+import { t, useLang } from './i18n';
 
 export function App() {
+  const lang = useLang();
+  return <AppInner key={lang} />;
+}
+
+function AppInner() {
   const { user, ready, contentError, contentVersion } = useStore();
   if (!ready)
     return (
@@ -34,8 +40,8 @@ export function App() {
     return (
       <div className="flex min-h-screen items-center justify-center p-6 text-center">
         <div>
-          <div className="text-lg font-semibold">Lerninhalte konnten nicht geladen werden</div>
-          <div className="mt-1 text-sm text-stone-500">{contentError ?? 'Bitte später erneut versuchen.'}</div>
+          <div className="text-lg font-semibold">{t("Lerninhalte konnten nicht geladen werden")}</div>
+          <div className="mt-1 text-sm text-stone-500">{contentError ?? t("Bitte später erneut versuchen.")}</div>
         </div>
       </div>
     );

@@ -7,6 +7,7 @@ import { CARD_BY_ID, ID_FAMILIES, ID_VOCAB, ID_VOCAB_BY_ID, type Level } from '.
 import { stageOf } from '../../lib/srs';
 import { useStore } from '../../lib/store';
 import { normalize } from '../../lib/text';
+import { t } from '../../i18n';
 
 const PAGE = 60;
 
@@ -67,14 +68,14 @@ export function VocabPage() {
 
   return (
     <div>
-      <PageHeader back="/id" title="Wortschatz" subtitle={`${ID_VOCAB.length} Wörter und Wendungen, nach Häufigkeit und Niveau geordnet`} />
+      <PageHeader back="/id" title={t("Wortschatz")} subtitle={t("{length} Wörter und Wendungen, nach Häufigkeit und Niveau geordnet", { length: ID_VOCAB.length })} />
       <Tabs
         value={tab}
         onChange={setTab}
         tabs={[
-          { id: 'list', label: 'Liste' },
-          { id: 'families', label: 'Wortfamilien' },
-          { id: 'mine', label: `Aus Wörterbuch (${customWords.filter((w) => w.lang === 'id').length})` },
+          { id: 'list', label: t("Liste") },
+          { id: 'families', label: t("Wortfamilien") },
+          { id: 'mine', label: t("Aus Wörterbuch ({v1})", { v1: customWords.filter((w) => w.lang === 'id').length }) },
         ]}
       />
 
@@ -88,7 +89,7 @@ export function VocabPage() {
                 <input
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  placeholder="Suchen (Indonesisch oder Deutsch)…"
+                  placeholder={t("Suchen (Indonesisch oder Deutsch)…")}
                   className="w-full rounded-xl bg-white py-2 pr-3 pl-9 ring-1 ring-stone-300 outline-none focus:ring-2 focus:ring-nila-500 dark:bg-stone-900 dark:ring-stone-700"
                 />
               </div>
@@ -97,10 +98,10 @@ export function VocabPage() {
                 onChange={(e) => setFilter(e.target.value as typeof filter)}
                 className="rounded-xl bg-white px-3 py-2 ring-1 ring-stone-300 dark:bg-stone-900 dark:ring-stone-700"
               >
-                <option value="all">Alle</option>
-                <option value="new">Noch nicht begonnen</option>
-                <option value="learning">In Arbeit</option>
-                <option value="known">Gelernt</option>
+                <option value="all">{t("Alle")}</option>
+                <option value="new">{t("Noch nicht begonnen")}</option>
+                <option value="learning">{t("In Arbeit")}</option>
+                <option value="known">{t("Gelernt")}</option>
               </select>
             </div>
           )}
@@ -110,10 +111,10 @@ export function VocabPage() {
       {tab === 'list' && (
         <>
           <div className="mb-2 flex items-center justify-between text-sm text-stone-500">
-            <span>{list.length} Einträge</span>
+            <span>{list.length} {t("Einträge")}</span>
             {notStarted.length > 0 && (
               <Button size="sm" variant="secondary" onClick={() => introduce(notStarted.slice(0, 20).map((v) => CARD_BY_ID.get(`idv:${v.id}:r`)!))}>
-                Nächste 20 sofort lernen
+                {t("Nächste 20 sofort lernen")}
               </Button>
             )}
           </div>
@@ -138,7 +139,7 @@ export function VocabPage() {
           </Card>
           {dictHits.length > 0 && (
             <div className="mt-4">
-              <div className="mb-2 text-xs font-medium tracking-wide text-stone-500 uppercase">Aus dem Wörterbuch-Cache</div>
+              <div className="mb-2 text-xs font-medium tracking-wide text-stone-500 uppercase">{t("Aus dem Wörterbuch-Cache")}</div>
               <Card className="divide-y divide-stone-100 p-0 dark:divide-stone-800">
                 {dictHits.map((d) => (
                   <button key={d.word} onClick={() => setOpen(d.word)} className="block w-full px-4 py-2 text-left text-sm hover:bg-stone-50 dark:hover:bg-stone-800/50">
@@ -151,7 +152,7 @@ export function VocabPage() {
           {list.length > limit && (
             <div className="mt-3 text-center">
               <Button variant="secondary" onClick={() => setLimit(limit + PAGE)}>
-                Mehr anzeigen
+                {t("Mehr anzeigen")}
               </Button>
             </div>
           )}
@@ -164,7 +165,7 @@ export function VocabPage() {
             <Card key={root}>
               <div className="mb-2 flex items-center gap-2">
                 <span className="rounded-lg bg-nila-100 px-2 py-0.5 font-bold text-nila-800 dark:bg-nila-900/60 dark:text-nila-200">{root}</span>
-                <span className="text-xs text-stone-500">{members.length} Wörter</span>
+                <span className="text-xs text-stone-500">{members.length} {t("Wörter")}</span>
               </div>
               <ul className="space-y-1 text-sm">
                 {members.map((m) => (
@@ -182,7 +183,7 @@ export function VocabPage() {
       {tab === 'mine' && (
         <Card className="divide-y divide-stone-100 p-0 dark:divide-stone-800">
           {customWords.filter((w) => w.lang === 'id').length === 0 && (
-            <div className="p-6 text-center text-sm text-stone-500">Noch keine Wörter. Unter „Entdecken“ oder beim Lesen kannst du Wörter aus dem Online-Wörterbuch hinzufügen.</div>
+            <div className="p-6 text-center text-sm text-stone-500">{t("Noch keine Wörter. Unter „Entdecken“ oder beim Lesen kannst du Wörter aus dem Online-Wörterbuch hinzufügen.")}</div>
           )}
           {customWords
             .filter((w) => w.lang === 'id')
@@ -201,7 +202,7 @@ export function VocabPage() {
                     resetCards([`cw:id:${w.word.toLowerCase().replace(/\s+/g, '_')}`]);
                   }}
                 >
-                  Entfernen
+                  {t("Entfernen")}
                 </Button>
               </div>
             ))}
