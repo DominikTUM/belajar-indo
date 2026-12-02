@@ -7,6 +7,8 @@ import puppeteer from 'puppeteer-core';
 const [base = 'http://localhost:3999', chrome, shots] = process.argv.slice(2);
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage();
+// The UI follows the browser language; the checks below look for German labels.
+await page.evaluateOnNewDocument(() => localStorage.setItem('belajar.lang', 'de'));
 await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 
 // Virtual passkey authenticator
