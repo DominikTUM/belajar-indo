@@ -36,7 +36,7 @@ describe('localized content', () => {
   it('English overlay matches the German entries (checked while building)', () => {
     const withEn = bundle.idVocab.filter((v) => v.en);
     expect(withEn.length).toBeGreaterThan(150);
-    expect(withEn.every((v) => v.level === 'A1')).toBe(true);
+    expect(withEn.every((v) => v.en && v.exEn)).toBe(true);
   });
   it('swaps German for English when available and keeps German otherwise', () => {
     const en = localizeBundle(bundle, 'en');

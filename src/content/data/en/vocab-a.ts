@@ -193,3 +193,174 @@ boleh|to be allowed to, may|May I sit here?
 berapa harganya?|how much is it?|How much is it? – Ten thousand.
 saya tidak mengerti|I don't understand|Sorry, I don't understand.
 `;
+
+export const A2_EN = `
+mengerti|to understand|Do you understand?
+bertemu|to meet, to encounter|I'm meeting a friend at the café.
+membeli|to buy|He/She buys vegetables at the market.
+menjual|to sell|That shop sells second-hand books.
+membaca|to read|I'm reading a novel right now.
+menulis|to write|He/She is writing a letter.
+mendengar|to hear|I hear a strange noise.
+melihat|to see|We can see the mountain from here.
+menonton|to watch (film, show)|We watched a film last night.
+memasak|to cook|Mother is cooking rendang.
+mencari|to look for|I'm looking for the key.
+menunggu|to wait|I'm waiting for the bus.
+membantu|to help|Can you help me?
+memakai|to use; to wear (clothes)|He/She is wearing a batik shirt.
+mengirim|to send|I'm sending him/her a message.
+menelepon|to call, to phone|I'll call you later.
+mengajar|to teach|He/She teaches English.
+pelajaran|lesson, class|Today's lesson is difficult.
+berbicara|to speak|He/She speaks three languages.
+bekerja|to work|I work from home.
+pekerjaan|work, job|What is your job?
+berjalan|to walk, to go on foot|We walk to the beach.
+berangkat|to set off, to depart|The train departs at seven.
+sampai|to arrive; until (time/place)|We arrived in Yogya in the evening.
+naik|to get on; to ride; to climb|We take the train to Surabaya.
+turun|to get off; to go down|I get off at the next stop.
+berenang|to swim|The children are swimming in the sea.
+bermain|to play|They are playing football.
+bersih|clean|The room is clean.
+membersihkan|to clean|I'm cleaning the kitchen.
+istirahat|to rest, break|Let's take a short break.
+lupa|to forget|I forgot his/her name.
+ingat|to remember|Do you remember me?
+perlu|to need, to be necessary|I need help.
+harus|must, have to|I have to go now.
+ingin|to wish, to want (more formal than mau)|I would like to study in Indonesia.
+mungkin|maybe, possible|Maybe it will rain tomorrow.
+pernah|ever, once (experience)|I have been to Lombok before.
+masih|still|He/She is still sleeping.
+selalu|always|He/She is always late.
+sering|often|I often eat at a warung.
+kadang-kadang|sometimes|Sometimes I cook for myself.
+jarang|rarely|I rarely drink alcohol.
+tidak pernah|never|I have never smoked.
+baru saja|just now|He/She has just left.
+tadi|earlier|This morning I went to the bank.
+segera|immediately, soon|I'll be right back.
+sebentar|a moment, briefly|Wait a moment.
+cepat|fast|He/She walks fast.
+lambat|slow|The internet is slow.
+pelan-pelan|slowly, carefully|Please speak slowly.
+terlalu|too (much)|This is too spicy.
+lebih|more; -er (comparative)|Jakarta is bigger than Bandung.
+paling|most; the -est|This is the cheapest.
+kurang|less; not quite|The coffee isn't sweet enough.
+cukup|enough; fairly|The money is enough.
+semua|all, everything|Everyone came.
+setiap|every, each|I exercise every day.
+beberapa|some, several|Some friends came.
+sendiri|oneself; alone|I live alone.
+bersama|together|We eat together.
+yang|who/which/that (relative)|The big house belongs to him/her.
+kalau|if, when|If it rains, I'll stay at home.
+jadi|so; to become|So, what time do we leave?
+supaya|so that|Study so that you become smart.
+waktu|time; when (conj.)|I don't have time.
+sebelum|before|Wash your hands before eating.
+sesudah|after|After eating, we go for a walk.
+lalu|then; past|Then he/she went home.
+kemudian|afterwards, then|Afterwards we went to the hotel.
+tentang|about (topic)|This book is about Javanese history.
+kepada|to (people)|Give this to him/her.
+pada|on, at (time); with|On Monday I work.
+seperti|like (comparison)|He/She is like his/her mother.
+antara|between|Between Jakarta and Bandung.
+depan|front; next|There is a park in front of the hotel.
+belakang|back, behind|The car is behind the house.
+atas|above, on|The book is on the table.
+bawah|below, under|The cat is under the chair.
+dalam|in, inside; deep|There is a wallet in the bag.
+luar|outside|The children are playing outside.
+samping|side, next to|The bank is next to the hotel.
+kiri|left|Turn left at the traffic light.
+kanan|right|The shop is on the right-hand side.
+lurus|straight|Just go straight.
+meja|table|There is food on the table.
+kursi|chair|The chair is uncomfortable.
+pintu|door|The door is open.
+jendela|window|Open the window, please.
+dapur|kitchen|Mother is in the kitchen.
+baju|clothes, shirt|This shirt is too big.
+celana|trousers|The trousers are short.
+sepatu|shoe|Take your shoes off here.
+tas|bag|My bag is gone.
+kunci|key|Where is the room key?
+telepon|telephone|What is your phone number?
+pesan|message; to order|I would like to order nasi goreng.
+kereta|train|The train is late.
+pesawat|aeroplane|The plane leaves at two.
+stasiun|station|The station is close to here.
+bandara|airport|We take a taxi to the airport.
+tiket|ticket|I have already bought a ticket.
+hotel|hotel|The hotel is at the beach.
+pantai|beach|Kuta beach is crowded.
+laut|sea|The sea is blue.
+gunung|mountain|We climb Mount Bromo.
+pulau|island|Indonesia has thousands of islands.
+desa|village|Grandma lives in the village.
+cuaca|weather|The weather is nice today.
+hujan|rain; to rain|It's raining outside.
+matahari|sun|The sun is scorching.
+badan|body|My body is stiff.
+kepala|head|I feel dizzy.
+tangan|hand, arm|Wash your hands first.
+kaki|foot, leg|My foot hurts.
+mata|eye|His/Her eyes are brown.
+perut|belly, stomach|I have a stomach ache.
+obat|medicine|Take this medicine three times a day.
+rumah sakit|hospital|He/She was taken to the hospital.
+apotek|pharmacy|The pharmacy is open 24 hours.
+sayur|vegetables|I eat a lot of vegetables.
+daging|meat|I don't eat meat.
+telur|egg|I would like a fried egg.
+gula|sugar|No sugar, please.
+garam|salt|It needs more salt.
+pedas|spicy|The sambal is very spicy.
+manis|sweet|The tea is too sweet.
+asin|salty|Salted fish.
+asam|sour|The mango is still sour.
+warna|colour|My favourite colour is blue.
+merah|red|The Indonesian flag is red and white.
+putih|white|The shirt is white.
+hitam|black|Black coffee, no sugar.
+hijau|green|The rice fields are green.
+biru|blue|The sky is blue.
+kuning|yellow|The banana is yellow.
+ramai|busy, crowded, loud|The market is crowded.
+sepi|quiet, lonely, empty|The street is empty.
+penuh|full|The bus is full.
+kosong|empty|The glass is empty.
+sibuk|busy|I'm busy this week.
+libur|holiday, to be off|Tomorrow is a day off.
+pintar|clever|The child is clever.
+rajin|diligent|He/She is a diligent student.
+malas|lazy|I can't be bothered to get up early.
+marah|angry|Don't be angry.
+takut|to be afraid|I'm afraid of dogs.
+khawatir|to worry|Don't worry.
+bosan|bored, fed up|I'm bored at home.
+benar|correct, true|The answer is correct.
+salah|wrong; mistake|Sorry, wrong number.
+penting|important|This is very important.
+siap|ready|I'm ready.
+selesai|finished, done|The work is finished.
+mulai|to begin|The film starts at eight.
+setengah|half|Half past six.
+pukul|o'clock (formal, for times)|The meeting is at ten o'clock.
+Senin|Monday|I work on Mondays.
+Selasa|Tuesday|Next Tuesday.
+Rabu|Wednesday|I'm off this Wednesday.
+Kamis|Thursday|There is a meeting on Thursday.
+Jumat|Friday|We'll meet on Friday afternoon.
+Sabtu|Saturday|On Saturdays I go to the market.
+jangan|don't! (prohibition)|Don't forget!
+ayo|come on, let's|Come on, hurry up!
+mari|let's (formal)|Let's begin.
+kok|how come (surprise)|How come it's so expensive?
+dong|come on (request, colloquial)|Help me, would you!
+`;

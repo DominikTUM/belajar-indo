@@ -14,13 +14,13 @@ import { GRAMMAR_B } from './data/id/grammar-b.ts';
 import { GRAMMAR_C } from './data/id/grammar-c.ts';
 import { CANDO_ID, READINGS } from './data/id/readings.ts';
 import { JV_A1, JV_A2, JV_B1 } from './data/jv/vocab.ts';
-import { A1_EN } from './data/en/vocab-a.ts';
+import { A1_EN, A2_EN } from './data/en/vocab-a.ts';
 import { CANDO_JV, GRAMMAR_JV } from './data/jv/grammar.ts';
 
 const slug = (s: string) => s.toLowerCase().replace(/\s+/g, '_');
 
 /** English overlays (same rows, same order as the German source). Levels without an overlay show German. */
-const EN_VOCAB: Partial<Record<Level, string>> = { A1: A1_EN };
+const EN_VOCAB: Partial<Record<Level, string>> = { A1: A1_EN, A2: A2_EN };
 
 function parseVocab(): VocabEntry[] {
   const out: VocabEntry[] = [];
