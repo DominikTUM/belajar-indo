@@ -93,6 +93,24 @@ export const READINGS_EN: Record<string, { title: string; text: string[] }> = {
       'The case shows that adapting to climate change requires a holistic approach that relies not only on infrastructure but also on environmental management and citizen participation.',
     ],
   },
+  'r-c2-bahasa-jaksel': {
+    title: 'Bahasa Jaksel: Prestige or Symptom?',
+    text: [
+      'Anyone who has ever sat for a long time in a coffee shop in South Jakarta will surely be familiar with utterances such as "which is, gue literally nggak expect." This phenomenon, often dubbed Bahasa Jaksel, draws mixed reactions: some find it funny, others see it as a threat to the dignity of Indonesian.',
+      'Linguists tend to be calmer. Code-mixing, they argue, is not a new phenomenon but an inevitability in a multilingual society. For centuries Malay has absorbed vocabulary from Sanskrit, Arabic, Portuguese and Dutch without losing its identity. What differs now is only its speed and visibility on social media.',
+      'Nevertheless, the concern is not entirely unfounded. When command of the standard variety weakens and a foreign language is positioned as a marker of class, code-mixing may widen the social divide: those fluent in English are considered clever, while those who are not are considered backward.',
+      'Perhaps what should be questioned is not the code-mixing itself, but speakers\' ability to switch register consciously. A mature speaker knows when it is fine to joke with "literally" while hanging out and when a formal letter must be composed in standard language. That is where true language competence lies.',
+    ],
+  },
+  'r-c2-hikayat': {
+    title: 'The Scribe (short story)',
+    text: [
+      'Once upon a time, in a village office whose paint peeled like the skin of a snake changing seasons, sat an old scribe named Pak Darmo. For thirty years his fingers had danced across the typewriter, copying people\'s fates onto sheets of certificates.',
+      'That morning a young man in a smooth, pressed shirt arrived. "Pak, everything is online now," he said, half explaining, half pitying. "You just have to click." Pak Darmo nodded slowly. His smile was thin, as thin as the carbon paper that is no longer sold in any shop.',
+      'A week later, the online system collapsed. The queue snaked out into the street, and people began to grumble. So the long-locked drawer was opened again, and the old typewriter that had been faithfully waiting was taken out. Tak-tik-tak, it sounded, as if laughing at the times.',
+      'That afternoon the young man came back, this time with his head bowed. Pak Darmo handed him a cup of tea. "Machines may change, my boy," he said, "but patience never wears out."',
+    ],
+  },
 };
 
 export const CANDO_ID_EN: Record<string, string[]> = {
@@ -136,4 +154,12 @@ export const CANDO_ID_EN: Record<string, string[]> = {
     'I understand and use common peribahasa and idioms.',
     'I can understand regional colouring and youth language.',
   ],
-};
+
+  C2: [
+    'I understand practically everything effortlessly – including literature, satire and specialist texts.',
+    'I can read statutes and official documents and summarise them in plain language.',
+    'I recognise stylistic devices, irony and fine shades of meaning in particles.',
+    'I switch confidently between bahasa baku, colloquial language and the Jaksel register.',
+    'I can write a structured essay or a speech (with a pantun).',
+    'I understand classical texts (hikayat, syair) in outline.',
+  ],};
