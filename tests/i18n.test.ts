@@ -53,6 +53,16 @@ describe('localized content', () => {
     expect(g.title).toBe('Negation: tidak, bukan, belum, jangan');
     expect(g.exercises.length).toBe(g0.exercises.length);
     expect(g.exercises.map((e) => e.type)).toEqual(g0.exercises.map((e) => e.type));
+    // every translated lesson keeps the shape of its exercises (no silently dropped option translations)
+    for (const lesson of bundle.grammar.filter((x) => x.en)) {
+      const loc = en.grammar.find((x) => x.id === lesson.id)!;
+      lesson.exercises.forEach((e, i) => {
+        const l = loc.exercises[i];
+        expect(l.type).toBe(e.type);
+        if (e.type === 'mc' && l.type === 'mc') expect(l.options.length).toBe(e.options.length);
+      });
+      expect(lesson.en!.ex?.length ?? lesson.exercises.length).toBe(lesson.exercises.length);
+    }
     expect(localizeBundle(bundle, 'de')).toBe(bundle);
   });
   it('does not change ids or card structure between languages', () => {

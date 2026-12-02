@@ -15,6 +15,7 @@ import { GRAMMAR_C } from './data/id/grammar-c.ts';
 import { CANDO_ID, READINGS } from './data/id/readings.ts';
 import { JV_A1, JV_A2, JV_B1 } from './data/jv/vocab.ts';
 import { GRAMMAR_A_EN } from './data/en/grammar-a.ts';
+import { GRAMMAR_B_EN } from './data/en/grammar-b.ts';
 import { JV_A1_EN, JV_A2_EN, JV_B1_EN } from './data/en/vocab-jv.ts';
 import { A1_EN, A2_EN } from './data/en/vocab-a.ts';
 import { B1_EN, B2_EN } from './data/en/vocab-b.ts';
@@ -93,7 +94,7 @@ function parseJv(): JvEntry[] {
   return out;
 }
 
-const GRAMMAR_EN: Record<string, GrammarEn> = { ...GRAMMAR_A_EN };
+const GRAMMAR_EN: Record<string, GrammarEn> = { ...GRAMMAR_A_EN, ...GRAMMAR_B_EN };
 
 function withGrammarEn(points: GrammarPoint[]): GrammarPoint[] {
   for (const id of Object.keys(GRAMMAR_EN)) {
