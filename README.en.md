@@ -4,6 +4,12 @@
 
 A self-hosted learning web app for **Bahasa Indonesia (A1–C1)**, the **Aksara Jawa (Hanacaraka)** script and **Basa Jawa** with its speech levels ngoko, krama and krama inggil. The interface is **bilingual (German and English)**, built for phone and desktop, and installable as a PWA. An **AI tutor** can be connected via **MCP**.
 
+## Documentation
+
+**[Documentation with screenshots](docs/en/README.md)**: feature tour, setup, content & translations, architecture ([Deutsch](docs/de/README.md)).
+
+<p align="center"><img src="docs/screenshots/en/dashboard.png" width="260" alt="Belajar: home screen"></p>
+
 ## Support the project
 
 [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.com/donate/?hosted_button_id=TNSYA2FQA3RP8)
