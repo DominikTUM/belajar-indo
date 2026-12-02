@@ -1,5 +1,6 @@
 // Thin wrapper around ts-fsrs (FSRS-7) with JSON-safe card state.
 import { DefaultScheduler, Rating } from 'ts-fsrs';
+import { t } from '../i18n';
 
 export { Rating };
 export type Grade = 1 | 2 | 3 | 4;
@@ -37,7 +38,7 @@ export async function initScheduler(retention = 0.9) {
 export const schedulerReady = () => scheduler !== null;
 
 function s(): Scheduler {
-  if (!scheduler) throw new Error('Scheduler nicht initialisiert');
+  if (!scheduler) throw new Error(t('Scheduler nicht initialisiert'));
   return scheduler;
 }
 

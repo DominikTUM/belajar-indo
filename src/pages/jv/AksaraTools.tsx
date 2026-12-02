@@ -4,6 +4,7 @@ import { Button, Card, PageHeader, cx } from '../../components/ui';
 import { NGLEGENA } from '../../content';
 import { toAksara } from '../../lib/aksara';
 import { useStore } from '../../lib/store';
+import { t } from '../../i18n';
 
 /** Canvas to trace a glyph with finger/mouse. */
 export function WritingPad({ glyph }: { glyph: string }) {
@@ -75,12 +76,12 @@ export function WritingPad({ glyph }: { glyph: string }) {
       </div>
       <div className="mt-3 flex justify-center gap-2">
         <Button variant="secondary" size="sm" onClick={clear}>
-          <Eraser size={16} /> Löschen
+          <Eraser size={16} /> {t("Löschen")}
         </Button>
         <Button variant="secondary" size="sm" onClick={() => setGuide(!guide)}>
-          {guide ? <EyeOff size={16} /> : <Eye size={16} />} Vorlage
+          {guide ? <EyeOff size={16} /> : <Eye size={16} />} {t("Vorlage")}
         </Button>
-        <span className="self-center text-xs text-stone-500">{strokes} Striche</span>
+        <span className="self-center text-xs text-stone-500">{strokes} {t("Striche")}</span>
       </div>
     </div>
   );
@@ -96,9 +97,9 @@ export function AksaraTools() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <PageHeader back="/jv" title="Transliterator & Schreibpad" />
+      <PageHeader back="/jv" title={t("Transliterator & Schreibpad")} />
       <Card>
-        <div className="mb-2 font-semibold">Latein → Aksara Jawa</div>
+        <div className="mb-2 font-semibold">{t("Latein → Aksara Jawa")}</div>
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
@@ -108,24 +109,24 @@ export function AksaraTools() {
         <div className="mt-2 flex flex-wrap gap-4 text-sm">
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={eAsTaling} onChange={(e) => setEAsTaling(e.target.checked)} />
-            „e“ als é (taling) statt ê (pepet)
+            {t("„e“ als é (taling) statt ê (pepet)")}
           </label>
           <label className="flex items-center gap-2">
             <input type="checkbox" checked={spaces} onChange={(e) => setSpaces(e.target.checked)} />
-            Leerzeichen behalten
+            {t("Leerzeichen behalten")}
           </label>
         </div>
         <div className="aksara mt-4 min-h-20 rounded-xl bg-soga-100/60 p-4 text-4xl break-words dark:bg-stone-800/60">{out}</div>
         <div className="mt-2 flex items-center justify-between text-xs text-stone-500">
-          <span>dh/th = retroflex (ꦝ/ꦛ) · é/è = taling · ê = pepet · Zahlen in ꧇…꧇</span>
+          <span>{t("dh/th = retroflex (ꦝ/ꦛ) · é/è = taling · ê = pepet · Zahlen in ꧇…꧇")}</span>
           <Button variant="ghost" size="sm" onClick={() => navigator.clipboard?.writeText(out)}>
-            <Copy size={14} /> Kopieren
+            <Copy size={14} /> {t("Kopieren")}
           </Button>
         </div>
       </Card>
 
       <Card>
-        <div className="mb-2 font-semibold">Schreibpad</div>
+        <div className="mb-2 font-semibold">{t("Schreibpad")}</div>
         <div className="mb-3 flex flex-wrap justify-center gap-1">
           {NGLEGENA.map((l) => (
             <button

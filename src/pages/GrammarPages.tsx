@@ -7,6 +7,7 @@ import { GRAMMAR_BY_ID, ID_GRAMMAR, JV_GRAMMAR, LEVELS, type Level } from '../co
 import type { Question } from '../lib/practice';
 import { stageOf } from '../lib/srs';
 import { useStore } from '../lib/store';
+import { t } from '../i18n';
 
 export function GrammarList({ lang }: { lang: 'id' | 'jv' }) {
   const { cards } = useStore();
@@ -16,14 +17,14 @@ export function GrammarList({ lang }: { lang: 'id' | 'jv' }) {
     <div>
       <PageHeader
         back={`/${lang}`}
-        title={lang === 'id' ? 'Grammatik · Indonesisch' : 'Grammatik · Javanisch'}
-        subtitle="Lies die Erklärung, mach die Übungen – danach kommt die Lektion automatisch in deine Wiederholungen."
+        title={lang === 'id' ? t("Grammatik · Indonesisch") : t("Grammatik · Javanisch")}
+        subtitle={t("Lies die Erklärung, mach die Übungen – danach kommt die Lektion automatisch in deine Wiederholungen.")}
       />
       <div className="space-y-6">
         {byLevel.map(([level, ps]) => (
           <section key={level}>
             <h2 className="mb-2 flex items-center gap-2 font-semibold">
-              <LevelBadge level={level as Level} /> Niveau {level}
+              <LevelBadge level={level as Level} /> {t("Niveau")} {level}
               <span className="text-sm font-normal text-stone-500">
                 {ps.filter((p) => cards.has(`gram:${p.id}`)).length}/{ps.length}
               </span>
@@ -58,7 +59,7 @@ export function GrammarLesson() {
   const [round, setRound] = useState(0);
   const questions = useMemo<Question[]>(() => (g ? g.exercises.map((e) => ({ ...e })) : []), [g, round]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!g) return <Card>Lektion nicht gefunden.</Card>;
+  if (!g) return <Card>{t("Lektion nicht gefunden.")}</Card>;
   const list = g.lang === 'id' ? ID_GRAMMAR : JV_GRAMMAR;
   const i = list.findIndex((x) => x.id === g.id);
   const next = list[i + 1];
@@ -81,7 +82,7 @@ export function GrammarLesson() {
         <Markdown src={g.body} />
       </Card>
 
-      <h2 className="mt-6 mb-2 font-semibold">Beispiele</h2>
+      <h2 className="mt-6 mb-2 font-semibold">{t("Beispiele")}</h2>
       <Card className="divide-y divide-stone-100 p-0 dark:divide-stone-800">
         {g.examples.map(([ex, de], k) => (
           <div key={k} className="flex items-center gap-2 px-4 py-2.5">
@@ -95,7 +96,7 @@ export function GrammarLesson() {
       </Card>
 
       <h2 className="mt-6 mb-2 flex items-center gap-2 font-semibold">
-        Übungen {card && <StageBadge stage={stageOf(card.state)} />}
+        {t("Übungen")} {card && <StageBadge stage={stageOf(card.state)} />}
       </h2>
       {practicing ? (
         <QuizRunner
@@ -111,16 +112,16 @@ export function GrammarLesson() {
             <div className="mt-4 space-y-3">
               <p className="text-sm text-stone-600 dark:text-stone-400">
                 {score / total >= 0.7
-                  ? 'Sehr gut! Die Lektion ist jetzt in deinen Wiederholungen.'
-                  : 'Lies die Erklärung noch einmal – die Lektion wird bald wiederholt.'}
+                  ? t("Sehr gut! Die Lektion ist jetzt in deinen Wiederholungen.")
+                  : t("Lies die Erklärung noch einmal – die Lektion wird bald wiederholt.")}
               </p>
               <div className="flex flex-wrap justify-center gap-2">
                 <Button variant="secondary" onClick={() => setRound(round + 1)}>
-                  Nochmal üben
+                  {t("Nochmal üben")}
                 </Button>
                 {next && (
                   <Link to={`/${g.lang}/grammar/${next.id}`} onClick={() => setPracticing(false)}>
-                    <Button>Nächste Lektion →</Button>
+                    <Button>{t("Nächste Lektion →")}</Button>
                   </Link>
                 )}
               </div>
@@ -129,9 +130,9 @@ export function GrammarLesson() {
         />
       ) : (
         <Card className="text-center">
-          <p className="mb-3 text-sm text-stone-600 dark:text-stone-400">{g.exercises.length} Aufgaben · Lückentext, Auswahl, Satzbau und Übersetzung</p>
+          <p className="mb-3 text-sm text-stone-600 dark:text-stone-400">{g.exercises.length} {t("Aufgaben · Lückentext, Auswahl, Satzbau und Übersetzung")}</p>
           <Button size="lg" onClick={() => setPracticing(true)}>
-            Übungen starten
+            {t("Übungen starten")}
           </Button>
         </Card>
       )}

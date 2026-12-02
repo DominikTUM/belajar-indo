@@ -14,6 +14,7 @@ import {
   type VocabEntry,
 } from '../content';
 import { toAksara } from './aksara';
+import { t } from '../i18n';
 import { sample, shuffle } from './text';
 
 /** An exercise plus optional presentation extras. */
@@ -53,7 +54,7 @@ export function vocabMeaningMC(levels: Level[], n: number): Question[] {
   const pool = vocabOf(levels);
   return sample(pool, n).map((v) => {
     const wrong = distractors(pool, v, 3, (x) => shortDe(x.de)).map((x) => shortDe(x.de));
-    return mcQ('Was bedeutet …?', shortDe(v.de), wrong, { big: v.word, bigClass: 'word', section: 'Wortschatz' });
+    return mcQ(t('Was bedeutet …?'), shortDe(v.de), wrong, { big: v.word, bigClass: 'word', section: t('Wortschatz') });
   });
 }
 
@@ -61,13 +62,13 @@ export function vocabReverseMC(levels: Level[], n: number): Question[] {
   const pool = vocabOf(levels);
   return sample(pool, n).map((v) => {
     const wrong = distractors(pool, v, 3, (x) => x.word).map((x) => x.word);
-    return mcQ(`Wie heißt „${shortDe(v.de)}“ auf Indonesisch?`, v.word, wrong, { section: 'Wortschatz' });
+    return mcQ(t('Wie heißt „{w}“ auf Indonesisch?', { w: shortDe(v.de) }), v.word, wrong, { section: t('Wortschatz') });
   });
 }
 
 export function vocabTyping(levels: Level[], n: number): Question[] {
   return sample(vocabOf(levels), n).map(
-    (v): Question => ({ type: 'tr', de: shortDe(v.de), answers: [v.word], section: 'Wortschatz' }),
+    (v): Question => ({ type: 'tr', de: shortDe(v.de), answers: [v.word], section: t('Wortschatz') }),
   );
 }
 
@@ -76,17 +77,17 @@ export function listening(levels: Level[], n: number): Question[] {
   return sample(pool, n).map((v, i) => {
     if (i % 2 === 0) {
       const wrong = distractors(pool, v, 3, (x) => shortDe(x.de)).map((x) => shortDe(x.de));
-      return mcQ('Hör zu: Was bedeutet das Wort?', shortDe(v.de), wrong, {
+      return mcQ(t('Hör zu: Was bedeutet das Wort?'), shortDe(v.de), wrong, {
         audio: { text: v.word, lang: 'id' },
-        section: 'Hören',
+        section: t('Hören'),
       });
     }
     return {
       type: 'gap',
-      q: 'Hör zu und schreib, was du hörst: ___',
+      q: t('Hör zu und schreib, was du hörst: ___'),
       answers: [v.word],
       audio: { text: v.word, lang: 'id' },
-      section: 'Hören',
+      section: t('Hören'),
     } as Question;
   });
 }
@@ -96,17 +97,17 @@ export function dictation(levels: Level[], n: number): Question[] {
   return sample(pool, n).map(
     (v): Question => ({
       type: 'gap',
-      q: 'Diktat – schreib den Satz: ___',
+      q: t('Diktat – schreib den Satz: ___'),
       answers: [v.ex!],
       audio: { text: v.ex!, lang: 'id' },
-      section: 'Hören',
+      section: t('Hören'),
     }),
   );
 }
 
 export function grammarDrill(levels: Level[], n: number, lang: 'id' | 'jv' = 'id'): Question[] {
   const pts = (lang === 'id' ? ID_GRAMMAR : JV_GRAMMAR).filter((g) => levels.includes(g.level));
-  const all = pts.flatMap((g) => g.exercises.map((e) => ({ ...e, section: `Grammatik · ${g.title}` }) as Question));
+  const all = pts.flatMap((g) => g.exercises.map((e) => ({ ...e, section: t('Grammatik · {title}', { title: g.title }) }) as Question));
   return sample(all, n);
 }
 
@@ -116,9 +117,9 @@ export function wordFormation(levels: Level[], n: number): Question[] {
   return sample(pool, n).map(
     (v): Question => ({
       type: 'gap',
-      q: `Wurzel **${v.root}** → „${shortDe(v.de)}“: ___`,
+      q: t('Wurzel **{root}** → „{w}“: ___', { root: v.root ?? '', w: shortDe(v.de) }),
       answers: [v.word],
-      section: 'Wortbildung',
+      section: t('Wortbildung'),
     }),
   );
 }
@@ -127,7 +128,7 @@ export function wordFormation(levels: Level[], n: number): Question[] {
 export function sentenceOrder(levels: Level[], n: number): Question[] {
   const pool = vocabOf(levels).filter((v) => v.ex && v.exDe && v.ex.split(' ').length >= 3 && v.ex.split(' ').length <= 8);
   return sample(pool, n).map(
-    (v): Question => ({ type: 'order', answer: v.ex!.replace(/[.!?]$/, ''), de: v.exDe!, section: 'Satzbau' }),
+    (v): Question => ({ type: 'order', answer: v.ex!.replace(/[.!?]$/, ''), de: v.exDe!, section: t('Satzbau') }),
   );
 }
 
@@ -139,7 +140,7 @@ export function readingQuestions(level: Level, maxTexts = 1): Question[] {
   return texts.flatMap((r) =>
     r.questions.map((q) => {
       const correct = q.options[q.correct];
-      return mcQ(q.q, correct, q.options.filter((_, i) => i !== q.correct), { readingId: r.id, section: 'Lesen' });
+      return mcQ(q.q, correct, q.options.filter((_, i) => i !== q.correct), { readingId: r.id, section: t('Lesen') });
     }),
   );
 }
@@ -151,7 +152,7 @@ export function jvMeaningMC(levels: Level[], n: number): Question[] {
   const pool = jvOf(levels);
   return sample(pool, n).map((v) => {
     const wrong = distractors(pool, v, 3, (x) => shortDe(x.de)).map((x) => shortDe(x.de));
-    return mcQ('Was bedeutet das (ngoko)?', shortDe(v.de), wrong, { big: v.ngoko, bigClass: 'word', section: 'Wortschatz' });
+    return mcQ(t('Was bedeutet das (ngoko)?'), shortDe(v.de), wrong, { big: v.ngoko, bigClass: 'word', section: t('Wortschatz') });
   });
 }
 
@@ -174,7 +175,7 @@ export function speechLevels(levels: Level[], n: number): Question[] {
     const correct = sit.form === 'ngoko' ? v.ngoko : sit.form === 'krama' ? v.krama : v.ki!;
     const options = [...new Set([v.ngoko, v.krama, v.ki!])];
     const wrong = options.filter((o) => o !== correct);
-    return mcQ(`${sit.text}\nWelche Form von „${shortDe(v.de)}“?`, correct, wrong, { section: 'Sprachebenen' });
+    return mcQ(`${t(sit.text)}\n${t('Welche Form von „{w}“?', { w: shortDe(v.de) })}`, correct, wrong, { section: t('Sprachebenen') });
   });
 }
 
@@ -183,9 +184,9 @@ export function kramaTyping(levels: Level[], n: number): Question[] {
   return sample(pool, n).map(
     (v): Question => ({
       type: 'gap',
-      q: `Krama von **${v.ngoko}** („${shortDe(v.de)}“): ___`,
+      q: t('Krama von **{w}** („{m}“): ___', { w: v.ngoko, m: shortDe(v.de) }),
       answers: [v.krama],
-      section: 'Krama',
+      section: t('Krama'),
     }),
   );
 }
@@ -195,14 +196,14 @@ export function aksaraLetters(n: number, lessonIds?: string[]): Question[] {
   const items = AKSARA_LESSONS.filter((l) => !lessonIds || lessonIds.includes(l.id)).flatMap((l) => l.items);
   return sample(items, n).map((it) => {
     const wrong = distractors(items, it, 3, (x) => x.latin).map((x) => x.latin);
-    return mcQ('Wie liest man das?', it.latin, wrong, { big: it.glyph, bigClass: 'aksara', section: 'Aksara' });
+    return mcQ(t('Wie liest man das?'), it.latin, wrong, { big: it.glyph, bigClass: 'aksara', section: t('Aksara') });
   });
 }
 
 export function aksaraWrite(n: number): Question[] {
   return sample(NGLEGENA, n).map((l) => {
     const wrong = distractors(NGLEGENA, l, 3, (x) => x.glyph).map((x) => x.glyph);
-    return mcQ(`Welches Zeichen ist „${l.latin}“?`, l.glyph, wrong, { section: 'Aksara', bigClass: 'aksara' });
+    return mcQ(t('Welches Zeichen ist „{latin}“?', { latin: l.latin }), l.glyph, wrong, { section: t('Aksara'), bigClass: 'aksara' });
   });
 }
 
@@ -210,11 +211,11 @@ export function aksaraWords(n: number, eAsTaling = false): Question[] {
   return sample(READING_WORDS, n).map(
     (w): Question => ({
       type: 'gap',
-      q: 'Lies das Wort (lateinisch schreiben): ___',
+      q: t('Lies das Wort (lateinisch schreiben): ___'),
       answers: [w.latin],
       big: toAksara(w.latin, { eAsTaling }),
       bigClass: 'aksara',
-      section: 'Aksara lesen',
+      section: t('Aksara lesen'),
     }),
   );
 }

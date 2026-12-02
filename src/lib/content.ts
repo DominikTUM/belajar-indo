@@ -1,6 +1,7 @@
 // Loads the DB-backed content bundle with stale-while-revalidate caching in IndexedDB.
 import { applyBundle, type ContentBundle } from '../content';
 import { cacheGet, cacheSet } from './cache';
+import { t } from '../i18n';
 
 const KEY = 'content:bundle';
 
@@ -10,7 +11,7 @@ async function fetchBundle(cachedVersion?: string): Promise<ContentBundle | null
     credentials: 'same-origin',
   });
   if (res.status === 304) return null;
-  if (!res.ok) throw new Error((await res.json().catch(() => ({})))?.error ?? `Inhalte nicht verfügbar (${res.status})`);
+  if (!res.ok) throw new Error((await res.json().catch(() => ({})))?.error ?? t('Inhalte nicht verfügbar ({status})', { status: res.status }));
   return (await res.json()) as ContentBundle;
 }
 
@@ -36,7 +37,7 @@ export async function loadContent(onUpdate: (version: string) => void): Promise<
     return cached.version;
   }
   const fresh = await fetchBundle();
-  if (!fresh) throw new Error('Inhalte nicht verfügbar');
+  if (!fresh) throw new Error(t('Inhalte nicht verfügbar'));
   applyBundle(fresh);
   cacheSet(KEY, fresh);
   return fresh.version;

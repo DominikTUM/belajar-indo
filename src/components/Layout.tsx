@@ -5,6 +5,7 @@ import { ALL_DECKS, buildSession } from '../lib/queue';
 import { useStore } from '../lib/store';
 import { Avatar } from '../pages/AccountPage';
 import { cx } from './ui';
+import { t } from '../i18n';
 
 const NAV = [
   { to: '/', label: 'Start', icon: Home, end: true },
@@ -35,35 +36,35 @@ export function Layout() {
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-3 px-4">
           <Link to="/" className="flex items-center gap-2 font-bold text-nila-800 dark:text-nila-200">
             <img src="/icon.svg" alt="" className="h-7 w-7" />
-            <span className="hidden sm:inline">Belajar</span>
+            <span className="hidden sm:inline">{t("Belajar")}</span>
           </Link>
           <nav className="hidden flex-1 items-center gap-1 md:flex">
             {[...NAV, ...EXTRA].map((n) => (
               <NavLink key={n.to} to={n.to} end={'end' in n ? n.end : undefined} className={linkCls}>
-                {n.label}
+                {t(n.label)}
               </NavLink>
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-1 md:ml-0">
             {offline && (
-              <span className="flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 text-xs text-amber-800 dark:bg-amber-900/50 dark:text-amber-200" title="Offline – Änderungen werden später synchronisiert">
-                <WifiOff size={14} /> offline
+              <span className="flex items-center gap-1 rounded-full bg-amber-100 px-2 py-1 text-xs text-amber-800 dark:bg-amber-900/50 dark:text-amber-200" title={t("Offline – Änderungen werden später synchronisiert")}>
+                <WifiOff size={14} /> {t("offline")}
               </span>
             )}
             {EXTRA.map((n) => (
-              <Link key={n.to} to={n.to} className="rounded-full p-2 text-stone-600 hover:bg-stone-200/60 md:hidden dark:text-stone-400" aria-label={n.label}>
+              <Link key={n.to} to={n.to} className="rounded-full p-2 text-stone-600 hover:bg-stone-200/60 md:hidden dark:text-stone-400" aria-label={t(n.label)}>
                 <n.icon size={20} />
               </Link>
             ))}
             <Link to="/review" className="flex items-center gap-1.5 rounded-full bg-nila-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-nila-800 dark:bg-nila-600">
-              Lernen
+              {t("Lernen")}
               {due > 0 && <span className="rounded-full bg-white/25 px-1.5 text-xs tabular-nums">{due}</span>}
             </Link>
-            <Link to="/settings" className="rounded-full p-2 text-stone-600 hover:bg-stone-200/60 dark:text-stone-400 dark:hover:bg-stone-800" aria-label="Einstellungen">
+            <Link to="/settings" className="rounded-full p-2 text-stone-600 hover:bg-stone-200/60 dark:text-stone-400 dark:hover:bg-stone-800" aria-label={t("Einstellungen")}>
               <Settings size={20} />
             </Link>
             {user && (
-              <Link to="/account" aria-label="Konto" className="rounded-full ring-2 ring-transparent transition hover:ring-soga-300">
+              <Link to="/account" aria-label={t("Konto")} className="rounded-full ring-2 ring-transparent transition hover:ring-soga-300">
                 <Avatar name={user.username} size="sm" />
               </Link>
             )}
@@ -85,7 +86,7 @@ export function Layout() {
               className={({ isActive }) => cx('flex flex-col items-center gap-0.5 py-2 text-[11px] font-medium', isActive ? 'text-nila-700 dark:text-nila-300' : 'text-stone-500')}
             >
               <n.icon size={22} />
-              {n.short ?? n.label}
+              {t(n.short ?? n.label)}
             </NavLink>
           ))}
         </div>

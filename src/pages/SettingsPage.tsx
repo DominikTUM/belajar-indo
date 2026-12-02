@@ -1,11 +1,12 @@
 import { Download, Upload, Volume2 } from 'lucide-react';
 import { Link } from 'react-router';
 import { useRef, useState, type ReactNode } from 'react';
-import { Button, Card, LevelPicker, PageHeader } from '../components/ui';
+import { Button, Card, LanguageSwitch, LevelPicker, PageHeader } from '../components/ui';
 import { DECKS, type DeckId, type Level } from '../content';
 import { api } from '../lib/api';
 import { useStore } from '../lib/store';
 import { hasNativeVoice, speak, ttsAvailable, voiceFor } from '../lib/tts';
+import { t } from '../i18n';
 
 function Row({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
@@ -29,31 +30,38 @@ export function SettingsPage() {
   const importFile = async (f: File) => {
     try {
       const data = JSON.parse(await f.text());
-      if (!confirm('Alle aktuellen Lerndaten werden durch die Sicherung ersetzt. Fortfahren?')) return;
+      if (!confirm(t("Alle aktuellen Lerndaten werden durch die Sicherung ersetzt. Fortfahren?"))) return;
       await api('/import', { body: data });
       await reload();
-      setMsg('Sicherung importiert.');
+      setMsg(t("Sicherung importiert."));
     } catch (e) {
-      setMsg(`Import fehlgeschlagen: ${(e as Error).message}`);
+      setMsg(t("Import fehlgeschlagen: {v1}", { v1: (e as Error).message }));
     }
   };
 
   const voiceId = voiceFor('id');
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <PageHeader title="Einstellungen" subtitle={`Angemeldet als ${user?.username}`} />
+      <PageHeader title={t("Einstellungen")} subtitle={t("Angemeldet als {v1}", { v1: user?.username ?? "" })} />
 
       <Card>
-        <div className="mb-1 font-semibold">Lernplan</div>
+        <div className="mb-1 font-semibold">{t("Sprache")}</div>
+        <Row label={t("Oberfläche und Lerninhalte")} hint={t("Englische Inhalte werden schrittweise ergänzt; bis dahin erscheint der deutsche Text.")}>
+          <LanguageSwitch />
+        </Row>
+      </Card>
+
+      <Card>
+        <div className="mb-1 font-semibold">{t("Lernplan")}</div>
         <div className="divide-y divide-stone-100 dark:divide-stone-800">
-          <Row label="Niveaus Indonesisch" hint="Aus diesen Niveaus kommen neue Wörter in die Wiederholung.">
+          <Row label={t("Niveaus Indonesisch")} hint={t("Aus diesen Niveaus kommen neue Wörter in die Wiederholung.")}>
             <LevelPicker value={settings.levels.id} onChange={(v: Level[]) => updateSettings({ levels: { ...settings.levels, id: v } })} />
           </Row>
-          <Row label="Niveaus Javanisch">
+          <Row label={t("Niveaus Javanisch")}>
             <LevelPicker value={settings.levels.jv} levels={['A1', 'A2', 'B1']} onChange={(v: Level[]) => updateSettings({ levels: { ...settings.levels, jv: v } })} />
           </Row>
           {DECKS.filter((d) => !d.id.endsWith('grammar')).map((d) => (
-            <Row key={d.id} label={`Neue Karten pro Tag · ${d.name}`}>
+            <Row key={d.id} label={t("Neue Karten pro Tag · {name}", { name: t(d.name) })}>
               <input
                 type="number"
                 min={0}
@@ -64,7 +72,7 @@ export function SettingsPage() {
               />
             </Row>
           ))}
-          <Row label="Tagesziel" hint="Anzahl Wiederholungen pro Tag">
+          <Row label={t("Tagesziel")} hint={t("Anzahl Wiederholungen pro Tag")}>
             <input
               type="number"
               min={5}
@@ -74,7 +82,7 @@ export function SettingsPage() {
               className="w-20 rounded-lg bg-stone-50 px-2 py-1 text-right ring-1 ring-stone-300 dark:bg-stone-800 dark:ring-stone-700"
             />
           </Row>
-          <Row label={`Ziel-Behaltensrate: ${Math.round(settings.retention * 100)} %`} hint="Höher = mehr Wiederholungen, sichereres Wissen (FSRS)">
+          <Row label={t("Ziel-Behaltensrate: {v1} %", { v1: Math.round(settings.retention * 100) })} hint={t("Höher = mehr Wiederholungen, sichereres Wissen (FSRS)")}>
             <input
               type="range"
               min={0.8}
@@ -89,44 +97,44 @@ export function SettingsPage() {
       </Card>
 
       <Card>
-        <div className="mb-1 font-semibold">Audio & Darstellung</div>
+        <div className="mb-1 font-semibold">{t("Audio & Darstellung")}</div>
         <div className="divide-y divide-stone-100 dark:divide-stone-800">
           <Row
-            label="Sprachausgabe"
+            label={t("Sprachausgabe")}
             hint={
               !ttsAvailable()
-                ? 'Dein Browser unterstützt keine Sprachausgabe.'
+                ? t("Dein Browser unterstützt keine Sprachausgabe.")
                 : hasNativeVoice('id')
-                  ? `Stimme: ${voiceId?.name}`
-                  : 'Keine indonesische Stimme gefunden – installiere eine in den Systemeinstellungen (Sprache → Indonesisch).'
+                  ? t("Stimme: {v1}", { v1: voiceId?.name ?? "" })
+                  : t("Keine indonesische Stimme gefunden – installiere eine in den Systemeinstellungen (Sprache → Indonesisch).")
             }
           >
             <Button variant="secondary" size="sm" onClick={() => speak('Selamat datang! Apa kabar?', 'id')}>
-              <Volume2 size={16} /> Test
+              <Volume2 size={16} /> {t("Test")}
             </Button>
           </Row>
-          <Row label={`Sprechtempo: ${settings.ttsRate.toFixed(2)}×`}>
+          <Row label={t("Sprechtempo: {v1}×", { v1: settings.ttsRate.toFixed(2) })}>
             <input type="range" min={0.5} max={1.2} step={0.05} value={settings.ttsRate} onChange={(e) => updateSettings({ ttsRate: Number(e.target.value) })} className="w-40 accent-nila-700" />
           </Row>
-          <Row label="Wörter automatisch vorlesen">
+          <Row label={t("Wörter automatisch vorlesen")}>
             <input type="checkbox" className="h-5 w-5 accent-nila-700" checked={settings.autoplay} onChange={(e) => updateSettings({ autoplay: e.target.checked })} />
           </Row>
-          <Row label="Aksara: „e“ als taling (é)" hint="Standard: e = pepet (ê, Schwa). Für Wörter wie „sore“ eher é.">
+          <Row label={t("Aksara: „e“ als taling (é)")} hint={t("Standard: e = pepet (ê, Schwa). Für Wörter wie „sore“ eher é.")}>
             <input type="checkbox" className="h-5 w-5 accent-nila-700" checked={settings.eAsTaling} onChange={(e) => updateSettings({ eAsTaling: e.target.checked })} />
           </Row>
         </div>
       </Card>
 
       <Card>
-        <div className="mb-3 font-semibold">Daten</div>
+        <div className="mb-3 font-semibold">{t("Daten")}</div>
         <div className="flex flex-wrap gap-2">
           <a href="/api/export" download>
             <Button variant="secondary">
-              <Download size={16} /> Sicherung herunterladen
+              <Download size={16} /> {t("Sicherung herunterladen")}
             </Button>
           </a>
           <Button variant="secondary" onClick={() => fileRef.current?.click()}>
-            <Upload size={16} /> Sicherung importieren
+            <Upload size={16} /> {t("Sicherung importieren")}
           </Button>
           <input ref={fileRef} type="file" accept="application/json" className="hidden" onChange={(e) => e.target.files?.[0] && importFile(e.target.files[0])} />
         </div>
@@ -136,15 +144,15 @@ export function SettingsPage() {
       <Link to="/account">
         <Card className="flex items-center justify-between transition hover:ring-nila-300">
           <div>
-            <div className="font-semibold">Konto, Passkeys & KI-Tutor (MCP)</div>
-            <div className="text-sm text-stone-600 dark:text-stone-400">Anmeldung verwalten und Claude mit deinem Lernstand verbinden</div>
+            <div className="font-semibold">{t("Konto, Passkeys & KI-Tutor (MCP)")}</div>
+            <div className="text-sm text-stone-600 dark:text-stone-400">{t("Anmeldung verwalten und Claude mit deinem Lernstand verbinden")}</div>
           </div>
           <span className="text-nila-700 dark:text-nila-300">→</span>
         </Card>
       </Link>
 
       <p className="text-center text-xs text-stone-500">
-        Belajar · FSRS-Wiederholungsplanung · Wörterbuch: Wiktionary (CC BY-SA) · Schrift: Noto Sans Javanese
+        {t("Belajar · FSRS-Wiederholungsplanung · Wörterbuch: Wiktionary (CC BY-SA) · Schrift: Noto Sans Javanese")}
       </p>
     </div>
   );

@@ -6,6 +6,7 @@ import { Button, Card, LevelBadge, PageHeader } from '../components/ui';
 import type { Level } from '../content';
 import { buildLevelTest, PASS_MARK, TEST_LEVELS } from '../lib/practice';
 import { useStore, type ResultRow } from '../lib/store';
+import { t } from '../i18n';
 
 export function testRef(lang: 'id' | 'jv', level: Level) {
   return `${lang}:${level}`;
@@ -22,12 +23,12 @@ export function TestsPage() {
   return (
     <div>
       <PageHeader
-        title="Niveautests"
-        subtitle={`Jeder Test mischt Wortschatz, Hören, Grammatik, Wortbildung und Leseverstehen des jeweiligen Niveaus. Bestanden ab ${Math.round(PASS_MARK * 100)} %. Jeder Durchlauf ist neu zusammengestellt.`}
+        title={t("Niveautests")}
+        subtitle={t("Jeder Test mischt Wortschatz, Hören, Grammatik, Wortbildung und Leseverstehen des jeweiligen Niveaus. Bestanden ab {v1} %. Jeder Durchlauf ist neu zusammengestellt.", { v1: Math.round(PASS_MARK * 100) })}
       />
       {(['id', 'jv'] as const).map((lang) => (
         <section key={lang} className="mb-6">
-          <h2 className="mb-2 font-semibold">{lang === 'id' ? 'Bahasa Indonesia' : 'Basa Jawa & Aksara Jawa'}</h2>
+          <h2 className="mb-2 font-semibold">{lang === 'id' ? t("Bahasa Indonesia") : t("Basa Jawa & Aksara Jawa")}</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {TEST_LEVELS[lang].map((level) => {
               const b = bestTest(results, lang, level);
@@ -41,22 +42,22 @@ export function TestsPage() {
                   <Card className="h-full transition hover:ring-nila-300">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2 text-lg font-semibold">
-                        <LevelBadge level={level} /> Test {level}
+                        <LevelBadge level={level} /> {t("Test")} {level}
                       </div>
                       {passed && <Award className="text-soga-500" />}
                     </div>
                     <div className="mt-2 text-sm text-stone-600 dark:text-stone-400">
                       {pct === null ? (
-                        'Noch nicht gemacht'
+                        t("Noch nicht gemacht")
                       ) : (
                         <span className="flex items-center gap-1">
                           {passed ? <CheckCircle2 size={14} className="text-emerald-600" /> : <Clock size={14} />}
-                          Bestes Ergebnis {pct} % · {attempts} Versuch{attempts === 1 ? '' : 'e'}
+                          {t("Bestes Ergebnis")} {pct} % · {attempts} {t("Versuch")}{attempts === 1 ? '' : 'e'}
                         </span>
                       )}
                     </div>
                     <div className="mt-1 text-xs text-stone-500">
-                      Schreibteil (KI-Tutor): {bestWriting === null ? (['C1', 'C2'].includes(level) ? 'empfohlen – noch offen' : 'optional') : `${bestWriting} %`}
+                      {t("Schreibteil (KI-Tutor):")} {bestWriting === null ? (['C1', 'C2'].includes(level) ? t("empfohlen – noch offen") : 'optional') : `${bestWriting} %`}
                     </div>
                   </Card>
                 </Link>
@@ -76,32 +77,31 @@ export function TestRun() {
   const [started, setStarted] = useState(false);
   const [round, setRound] = useState(0);
 
-  if (!TEST_LEVELS[lang]?.includes(level)) return <Card>Test nicht gefunden.</Card>;
+  if (!TEST_LEVELS[lang]?.includes(level)) return <Card>{t("Test nicht gefunden.")}</Card>;
   const sections = [...new Set(test.questions.map((q) => (q.section ?? '').split(' · ')[0]))];
 
   return (
     <div className="mx-auto max-w-2xl">
-      <PageHeader back="/tests" title={`Niveautest ${level}`} subtitle={lang === 'id' ? 'Bahasa Indonesia' : 'Basa Jawa & Aksara Jawa'} />
+      <PageHeader back="/tests" title={t("Niveautest {level}", { level })} subtitle={lang === 'id' ? t("Bahasa Indonesia") : t("Basa Jawa & Aksara Jawa")} />
       {!started ? (
         <Card className="space-y-3">
           <div className="text-sm">
-            <b>{test.questions.length} Aufgaben</b> aus: {sections.join(', ')}
+            <b>{test.questions.length} {t("Aufgaben")}</b> {t("aus:")} {sections.join(', ')}
           </div>
           <div className="text-sm text-stone-600 dark:text-stone-400">
-            Nimm dir ca. {Math.ceil(test.questions.length * 0.6)} Minuten Zeit. Hörübungen brauchen Ton. Bestanden ab {Math.round(PASS_MARK * 100)} %.
+            {t("Nimm dir ca.")} {Math.ceil(test.questions.length * 0.6)} {t("Minuten Zeit. Hörübungen brauchen Ton. Bestanden ab")} {Math.round(PASS_MARK * 100)} %.
           </div>
           {['C1', 'C2'].includes(level) && (
             <div className="rounded-xl bg-soga-100/70 p-3 text-sm dark:bg-stone-800">
-              Auf {level} prüft Multiple Choice nur das Verstehen. Der <b>Schreibteil</b> läuft über deinen KI-Tutor: Prompt <b>level_assessment</b> (MCP) –
-              bewertet nach Aufgabenerfüllung, Kohärenz, Wortschatz, Grammatik und Register. Ergebnis unter{' '}
+              {t("Auf")} {level} {t("prüft Multiple Choice nur das Verstehen. Der")} <b>{t("Schreibteil")}</b> {t("läuft über deinen KI-Tutor: Prompt")} <b>{t("level_assessment")}</b> {t("(MCP) – bewertet nach Aufgabenerfüllung, Kohärenz, Wortschatz, Grammatik und Register. Ergebnis unter")}{' '}
               <Link to="/journal" className="underline">
-                Schreiben & Themen → Prüfungen
+                {t("Schreiben & Themen → Prüfungen")}
               </Link>
               .
             </div>
           )}
           <Button size="lg" onClick={() => setStarted(true)}>
-            Test starten
+            {t("Test starten")}
           </Button>
         </Card>
       ) : (
@@ -122,7 +122,7 @@ export function TestRun() {
             return (
               <div className="mt-4 space-y-3">
                 <div className={passed ? 'text-lg font-semibold text-emerald-700 dark:text-emerald-400' : 'text-lg font-semibold text-amber-700 dark:text-amber-400'}>
-                  {passed ? `🎉 Niveau ${level} bestanden!` : 'Noch nicht bestanden – weiter üben!'}
+                  {passed ? t("🎉 Niveau {level} bestanden!", { level }) : t("Noch nicht bestanden – weiter üben!")}
                 </div>
                 <div className="flex flex-wrap justify-center gap-2">
                   <Button
@@ -132,10 +132,10 @@ export function TestRun() {
                       setRound(round + 1);
                     }}
                   >
-                    Neuer Test
+                    {t("Neuer Test")}
                   </Button>
                   <Link to="/tests">
-                    <Button>Alle Tests</Button>
+                    <Button>{t("Alle Tests")}</Button>
                   </Link>
                 </div>
               </div>

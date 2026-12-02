@@ -7,6 +7,7 @@ import { AFFIX_INFO, analyze } from '../lib/morph';
 import { stageOf } from '../lib/srs';
 import { useStore } from '../lib/store';
 import { Button, LevelBadge, SpeakButton, StageBadge } from './ui';
+import { t } from '../i18n';
 
 export interface DictSense {
   pos: string;
@@ -51,7 +52,7 @@ export function VocabLine({ v }: { v: VocabEntry }) {
         <StageBadge stage={stageOf(st.state)} />
       ) : (
         <Button size="sm" variant="secondary" onClick={() => introduce([rec])}>
-          <Plus size={14} /> Lernen
+          <Plus size={14} /> {t("Lernen")}
         </Button>
       )}
     </div>
@@ -111,11 +112,11 @@ export function WordInfo({ word, lang = 'id' }: { word: string; lang?: 'id' | 'j
 
       {a && a.stem && a.affixes.length > 0 && (
         <div className="rounded-xl bg-nila-50 p-3 dark:bg-nila-950/50">
-          <div className="mb-1 text-xs font-medium tracking-wide text-nila-700 uppercase dark:text-nila-300">Wortanalyse</div>
+          <div className="mb-1 text-xs font-medium tracking-wide text-nila-700 uppercase dark:text-nila-300">{t("Wortanalyse")}</div>
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="rounded-md bg-white px-2 py-0.5 font-semibold dark:bg-stone-900">{a.stem}</span>
             {a.affixes.map((af) => (
-              <span key={af} className="rounded-md bg-soga-200 px-2 py-0.5 text-sm font-medium text-soga-900" title={AFFIX_INFO[af]}>
+              <span key={af} className="rounded-md bg-soga-200 px-2 py-0.5 text-sm font-medium text-soga-900" title={t(AFFIX_INFO[af] ?? '')}>
                 {af}
               </span>
             ))}
@@ -123,7 +124,7 @@ export function WordInfo({ word, lang = 'id' }: { word: string; lang?: 'id' | 'j
           <ul className="mt-2 space-y-0.5 text-sm text-stone-700 dark:text-stone-300">
             {a.affixes.map((af) => (
               <li key={af}>
-                <b>{af}</b>: {AFFIX_INFO[af] ?? ''}
+                <b>{af}</b>: {t(AFFIX_INFO[af] ?? '')}
               </li>
             ))}
           </ul>
@@ -140,7 +141,7 @@ export function WordInfo({ word, lang = 'id' }: { word: string; lang?: 'id' | 'j
 
       {fam.length > 1 && (
         <div>
-          <div className="mb-1 text-xs font-medium tracking-wide text-stone-500 uppercase">Wortfamilie „{local[0].root ?? local[0].word}“</div>
+          <div className="mb-1 text-xs font-medium tracking-wide text-stone-500 uppercase">{t("Wortfamilie „")}{local[0].root ?? local[0].word}“</div>
           <div className="flex flex-wrap gap-1.5">
             {fam.map((f) => (
               <span key={f.id} className="rounded-lg bg-stone-100 px-2 py-1 text-sm dark:bg-stone-800">
@@ -154,23 +155,23 @@ export function WordInfo({ word, lang = 'id' }: { word: string; lang?: 'id' | 'j
       {needOnline && (
         <div className="rounded-xl ring-1 ring-stone-200 p-3 dark:ring-stone-800">
           <div className="mb-1 flex items-center justify-between text-xs font-medium tracking-wide text-stone-500 uppercase">
-            Online-Wörterbuch (Wiktionary, englisch)
+            {t("Online-Wörterbuch (Wiktionary, englisch)")}
             {onlineEntry && (
-              <a href={onlineEntry.url} target="_blank" rel="noreferrer" className="text-nila-700 dark:text-nila-300" aria-label="Wiktionary öffnen">
+              <a href={onlineEntry.url} target="_blank" rel="noreferrer" className="text-nila-700 dark:text-nila-300" aria-label={t("Wiktionary öffnen")}>
                 <ExternalLink size={14} />
               </a>
             )}
           </div>
           {online === 'loading' && (
             <div className="flex items-center gap-2 text-sm text-stone-500">
-              <Loader2 className="animate-spin" size={16} /> Suche …
+              <Loader2 className="animate-spin" size={16} /> {t("Suche …")}
             </div>
           )}
-          {online === 'error' && <div className="text-sm text-stone-500">Wörterbuch nicht erreichbar.</div>}
-          {online === null && <div className="text-sm text-stone-500">Kein Eintrag gefunden.</div>}
+          {online === 'error' && <div className="text-sm text-stone-500">{t("Wörterbuch nicht erreichbar.")}</div>}
+          {online === null && <div className="text-sm text-stone-500">{t("Kein Eintrag gefunden.")}</div>}
           {onlineEntry && (
             <div className="space-y-2">
-              {onlineEntry.word !== word && <div className="text-sm text-stone-500">Eintrag für: <b>{onlineEntry.word}</b></div>}
+              {onlineEntry.word !== word && <div className="text-sm text-stone-500">{t("Eintrag für:")} <b>{onlineEntry.word}</b></div>}
               {onlineEntry.senses.map((s, i) => (
                 <div key={i}>
                   <div className="text-xs text-stone-500 italic">{s.pos}</div>
@@ -183,7 +184,7 @@ export function WordInfo({ word, lang = 'id' }: { word: string; lang?: 'id' | 'j
                 </div>
               ))}
               <Button size="sm" variant={already ? 'secondary' : 'primary'} disabled={!!already} onClick={addOnline}>
-                <Plus size={14} /> {already ? 'In deinen Karten' : 'Zu meinen Karten'}
+                <Plus size={14} /> {already ? t("In deinen Karten") : t("Zu meinen Karten")}
               </Button>
             </div>
           )}

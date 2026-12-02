@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import type { DayStat } from '../lib/store';
 import { todayKey } from '../lib/text';
 import { cx } from './ui';
+import { localeTag, t } from '../i18n';
 
 // Sequential ramp (one hue, light → dark) for magnitude. Step 0 = no activity.
 const HEAT_LIGHT = ['#e7e5e4', '#c3c8f0', '#9ba2e4', '#5554c7', '#332e82'];
@@ -44,7 +45,7 @@ export function Heatmap({ days, weeks = 20 }: { days: DayStat[]; weeks?: number 
   return (
     <div className="relative">
       <div className="overflow-x-auto">
-        <svg width={w + 20} height={h} role="img" aria-label="Lernaktivität der letzten Wochen" className="block">
+        <svg width={w + 20} height={h} role="img" aria-label={t("Lernaktivität der letzten Wochen")} className="block">
           {['Mo', '', 'Mi', '', 'Fr', '', 'So'].map((l, i) => (
             <text key={i} x={0} y={i * (size + gap) + size - 2} className="fill-stone-400 text-[9px]">
               {l}
@@ -92,15 +93,15 @@ export function Heatmap({ days, weeks = 20 }: { days: DayStat[]; weeks?: number 
           className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-lg bg-stone-900 px-2 py-1 text-xs whitespace-nowrap text-white shadow dark:bg-stone-100 dark:text-stone-900"
           style={{ left: hover.x, top: hover.y - 4 }}
         >
-          {new Date(hover.day).toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'short' })}: {hover.n} Wiederholungen
+          {new Date(hover.day).toLocaleDateString(localeTag(), { weekday: 'short', day: 'numeric', month: 'short' })}: {hover.n} {t("Wiederholungen")}
         </div>
       )}
       <div className="mt-2 flex items-center gap-1 text-[11px] text-stone-500">
-        weniger
+        {t("weniger")}
         {[0, 1, 2, 3, 4].map((s) => (
           <span key={s} className="heat-cell inline-block h-2.5 w-2.5 rounded-[3px]" style={{ ['--l' as string]: HEAT_LIGHT[s], ['--d' as string]: HEAT_DARK[s] }} />
         ))}
-        mehr
+        {t("mehr")}
       </div>
     </div>
   );
@@ -175,7 +176,7 @@ export function StageBar({ parts, total }: { parts: { label: string; value: numb
             {p.label} <span className="tabular-nums">{p.value}</span>
           </span>
         ))}
-        <span className="ml-auto tabular-nums">von {total}</span>
+        <span className="ml-auto tabular-nums">{t("von")} {total}</span>
       </div>
     </div>
   );

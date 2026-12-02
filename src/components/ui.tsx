@@ -6,6 +6,7 @@ import type { Level } from '../content';
 import { LEVELS } from '../content';
 import { speak, ttsAvailable } from '../lib/tts';
 import type { Stage } from '../lib/srs';
+import { UI_LANGS, setLang, t, useLang } from '../i18n';
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(' ');
 
@@ -86,7 +87,7 @@ export function PageHeader({ title, subtitle, back, actions }: { title: ReactNod
       <div className="min-w-0">
         {back && (
           <Link to={back} className="mb-1 inline-block text-sm text-nila-700 hover:underline dark:text-nila-300">
-            ← Zurück
+            {t("← Zurück")}
           </Link>
         )}
         <h1 className="text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-50">{title}</h1>
@@ -173,7 +174,7 @@ export function SpeakButton({ text, lang = 'id', className, size = 18 }: { text:
   return (
     <button
       type="button"
-      aria-label="Vorlesen"
+      aria-label={t("Vorlesen")}
       onClick={(e) => {
         e.stopPropagation();
         speak(text, lang);
@@ -218,7 +219,7 @@ export function Sheet({ open, onClose, children, title }: { open: boolean; onClo
       >
         <div className="mb-3 flex items-start justify-between gap-3">
           <div className="text-lg font-semibold">{title}</div>
-          <button onClick={onClose} className="rounded-full p-1 text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800" aria-label="Schließen">
+          <button onClick={onClose} className="rounded-full p-1 text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800" aria-label={t("Schließen")}>
             <X size={20} />
           </button>
         </div>
@@ -257,6 +258,29 @@ export function Stat({ label, value, hint }: { label: string; value: ReactNode; 
       <div className="text-xs font-medium uppercase tracking-wide text-stone-500">{label}</div>
       <div className="mt-1 text-2xl font-bold tabular-nums">{value}</div>
       {hint && <div className="mt-0.5 text-xs text-stone-500">{hint}</div>}
+    </div>
+  );
+}
+
+/** Deutsch / English toggle. */
+export function LanguageSwitch({ className }: { className?: string }) {
+  const lang = useLang();
+  return (
+    <div className={cx('inline-flex rounded-xl bg-stone-100 p-0.5 dark:bg-stone-800', className)} role="group" aria-label="Language">
+      {UI_LANGS.map((l) => (
+        <button
+          key={l.id}
+          type="button"
+          onClick={() => setLang(l.id)}
+          aria-pressed={lang === l.id}
+          className={cx(
+            'rounded-[10px] px-3 py-1 text-sm font-medium transition',
+            lang === l.id ? 'bg-white text-nila-800 shadow-sm dark:bg-stone-700 dark:text-nila-100' : 'text-stone-600 hover:text-stone-900 dark:text-stone-400',
+          )}
+        >
+          {l.label}
+        </button>
+      ))}
     </div>
   );
 }

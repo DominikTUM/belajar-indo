@@ -14,9 +14,13 @@ import { GRAMMAR_B } from './data/id/grammar-b.ts';
 import { GRAMMAR_C } from './data/id/grammar-c.ts';
 import { CANDO_ID, READINGS } from './data/id/readings.ts';
 import { JV_A1, JV_A2, JV_B1 } from './data/jv/vocab.ts';
+import { A1_EN } from './data/en/vocab-a.ts';
 import { CANDO_JV, GRAMMAR_JV } from './data/jv/grammar.ts';
 
 const slug = (s: string) => s.toLowerCase().replace(/\s+/g, '_');
+
+/** English overlays (same rows, same order as the German source). Levels without an overlay show German. */
+const EN_VOCAB: Partial<Record<Level, string>> = { A1: A1_EN };
 
 function parseVocab(): VocabEntry[] {
   const out: VocabEntry[] = [];
@@ -31,7 +35,11 @@ function parseVocab(): VocabEntry[] {
     ['C2', C2],
   ];
   for (const [level, text] of src) {
-    for (const [word, de, pos, ex, exDe, root] of lines(text)) {
+    const rows = lines(text);
+    const enText = EN_VOCAB[level];
+    const enRows = enText ? lines(enText) : null;
+    if (enRows && enRows.length !== rows.length) throw new Error(`English vocabulary overlay ${level}: ${enRows.length} rows, expected ${rows.length}`);
+    for (const [i, [word, de, pos, ex, exDe, root]] of rows.entries()) {
       const base = slug(word);
       const n = (seen.get(base) ?? 0) + 1;
       seen.set(base, n);
@@ -39,6 +47,12 @@ function parseVocab(): VocabEntry[] {
       if (ex) e.ex = ex;
       if (exDe) e.exDe = exDe;
       if (root) e.root = root;
+      const en = enRows?.[i];
+      if (en) {
+        if (en[0] !== word) throw new Error(`English vocabulary overlay ${level} row ${i + 1}: "${en[0]}" does not match "${word}"`);
+        if (en[1]) e.en = en[1];
+        if (en[2]) e.exEn = en[2];
+      }
       out.push(e);
     }
   }

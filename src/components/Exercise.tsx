@@ -5,6 +5,7 @@ import type { Question } from '../lib/practice';
 import { checkAnswer, normalize, shuffle, type Verdict } from '../lib/text';
 import { speak } from '../lib/tts';
 import { Button, Card, InlineMd, ProgressBar, cx } from './ui';
+import { t } from '../i18n';
 
 export type AnswerResult = { correct: boolean; verdict: Verdict; given: string; expected: string };
 
@@ -13,7 +14,7 @@ export function ExerciseView({
   q,
   onAnswer,
   onNext,
-  nextLabel = 'Weiter',
+  nextLabel,
   lang = 'id',
 }: {
   q: Question;
@@ -136,10 +137,10 @@ export function ExerciseView({
         {!result && (
           <div className="mt-4 flex gap-2">
             <Button onClick={submitOrder} disabled={!built.length}>
-              Prüfen
+              {t("Prüfen")}
             </Button>
             <Button variant="ghost" onClick={() => setBuilt([])}>
-              <RotateCcw size={16} /> Zurücksetzen
+              <RotateCcw size={16} /> {t("Zurücksetzen")}
             </Button>
           </div>
         )}
@@ -160,11 +161,11 @@ export function ExerciseView({
           value={input}
           onChange={(e) => setInput(e.target.value)}
           disabled={!!result}
-          autoCapitalize="off"
-          autoCorrect="off"
+          autoCapitalize={t("off")}
+          autoCorrect={t("off")}
           autoComplete="off"
           spellCheck={false}
-          placeholder={q.type === 'tr' ? (lang === 'jv' ? 'Javanisch …' : 'Indonesisch …') : 'Antwort …'}
+          placeholder={q.type === 'tr' ? (lang === 'jv' ? t("Javanisch …") : t("Indonesisch …")) : t("Antwort …")}
           className={cx(
             'w-full rounded-xl bg-white px-4 py-3 text-lg ring-1 outline-none focus:ring-2 dark:bg-stone-900',
             !result && 'ring-stone-300 focus:ring-nila-500 dark:ring-stone-700',
@@ -175,21 +176,21 @@ export function ExerciseView({
         />
         {!result && (
           <Button type="submit" className="mt-3" disabled={!input.trim()}>
-            Prüfen
+            {t("Prüfen")}
           </Button>
         )}
       </form>
     );
   }
 
-  const prompt = q.type === 'gap' ? q.q.replace(/___/g, '＿＿＿') : q.type === 'mc' ? q.q : q.type === 'tr' ? 'Übersetze:' : 'Bilde den Satz:';
+  const prompt = q.type === 'gap' ? q.q.replace(/___/g, '＿＿＿') : q.type === 'mc' ? q.q : q.type === 'tr' ? t('Übersetze:') : t('Bilde den Satz:');
 
   return (
     <div className="animate-pop">
       {q.section && <div className="mb-2 text-xs font-medium uppercase tracking-wide text-soga-700 dark:text-soga-300">{q.section}</div>}
       {reading && (
         <details className="mb-4 rounded-xl bg-soga-100/70 p-3 dark:bg-stone-800/60" open>
-          <summary className="cursor-pointer text-sm font-semibold">Text: {reading.title}</summary>
+          <summary className="cursor-pointer text-sm font-semibold">{t("Text:")} {reading.title}</summary>
           <div className="mt-2 space-y-2 text-[15px] leading-relaxed">
             {reading.text.map((p, i) => (
               <p key={i}>{p}</p>
@@ -206,14 +207,14 @@ export function ExerciseView({
       {q.audio && (
         <div className="mb-4 flex items-center justify-center gap-3">
           <Button variant="secondary" onClick={() => speak(q.audio!.text, q.audio!.lang)}>
-            <Volume2 size={18} /> Nochmal hören
+            <Volume2 size={18} /> {t("Nochmal hören")}
           </Button>
           <Button variant="ghost" size="sm" onClick={() => speak(q.audio!.text, q.audio!.lang, { rate: 0.6 })}>
-            langsam
+            {t("langsam")}
           </Button>
           {result && (
             <button className="text-sm text-stone-500 underline" onClick={() => setShowText(!showText)}>
-              Text
+              {t("Text")}
             </button>
           )}
         </div>
@@ -232,7 +233,7 @@ export function ExerciseView({
           {result.correct ? <Check className="mt-0.5 shrink-0" size={20} /> : <X className="mt-0.5 shrink-0" size={20} />}
           <div className="min-w-0 flex-1">
             <div className="font-semibold">
-              {result.verdict === 'correct' ? 'Richtig!' : result.verdict === 'close' ? 'Fast richtig – achte auf die Schreibung:' : 'Leider falsch. Richtig ist:'}
+              {result.verdict === 'correct' ? t("Richtig!") : result.verdict === 'close' ? t("Fast richtig – achte auf die Schreibung:") : t("Leider falsch. Richtig ist:")}
             </div>
             {result.verdict !== 'correct' && (
               <div className={cx('mt-0.5', q.bigClass === 'aksara' && q.type === 'mc' && !q.big && 'aksara text-2xl')}>
@@ -242,7 +243,7 @@ export function ExerciseView({
             {q.type === 'mc' && q.explain && <div className="mt-1 text-sm">{q.explain}</div>}
           </div>
           <Button ref={nextRef} onClick={() => onNext(result)} size="sm" variant={result.correct ? 'success' : 'primary'}>
-            {nextLabel}
+            {nextLabel ?? t('Weiter')}
           </Button>
         </div>
       )}
@@ -267,7 +268,7 @@ export function QuizRunner({
   const [wrong, setWrong] = useState<{ q: Question; r: AnswerResult }[]>([]);
   const [done, setDone] = useState(false);
 
-  if (!questions.length) return <Card>Für diese Auswahl gibt es (noch) keine Aufgaben.</Card>;
+  if (!questions.length) return <Card>{t("Für diese Auswahl gibt es (noch) keine Aufgaben.")}</Card>;
 
   if (done) {
     const pct = Math.round((score / questions.length) * 100);
@@ -276,13 +277,13 @@ export function QuizRunner({
         <div className="text-center">
           <div className="text-5xl font-bold text-nila-700 dark:text-nila-300">{pct}%</div>
           <div className="mt-1 text-stone-600 dark:text-stone-400">
-            {score} von {questions.length} richtig
+            {score} {t("von")} {questions.length} {t("richtig")}
           </div>
           {summary?.(score, questions.length)}
         </div>
         {wrong.length > 0 && (
           <div className="mt-6">
-            <div className="mb-2 font-semibold">Zum Wiederholen</div>
+            <div className="mb-2 font-semibold">{t("Zum Wiederholen")}</div>
             <ul className="space-y-2 text-sm">
               {wrong.map(({ q, r }, k) => (
                 <li key={k} className="rounded-lg bg-stone-100 p-2 dark:bg-stone-800">
@@ -319,7 +320,7 @@ export function QuizRunner({
           key={i}
           q={q}
           lang={lang}
-          nextLabel={i + 1 < questions.length ? 'Weiter' : 'Auswerten'}
+          nextLabel={i + 1 < questions.length ? t("Weiter") : t("Auswerten")}
           onNext={(r) => {
             const s = score + (r.correct ? 1 : 0);
             const w = r.correct ? wrong : [...wrong, { q, r }];

@@ -3,6 +3,8 @@
 // script tables are static code and always available.
 import type { CanDo, ContentBundle, DeckId, GrammarPoint, JvEntry, Level, Reading, VocabEntry } from './types.ts';
 import { AKSARA_LESSONS, NGLEGENA, READING_WORDS, type AksaraItem } from './jv/aksara.ts';
+import { localizeBundle } from './localize.ts';
+import { getLang, subscribeLang } from '../i18n/lang.ts';
 
 export * from './types.ts';
 export { AKSARA_LESSONS, READING_WORDS, NGLEGENA };
@@ -102,8 +104,12 @@ const replace = <T>(arr: T[], items: T[]) => {
   arr.push(...items);
 };
 
-/** Load a content bundle into the registries (idempotent). */
-export function applyBundle(b: ContentBundle) {
+let RAW: ContentBundle | null = null;
+
+/** Load a content bundle into the registries (idempotent). Content is localized to the UI language. */
+export function applyBundle(raw: ContentBundle) {
+  RAW = raw;
+  const b = localizeBundle(raw, getLang());
   replace(ID_VOCAB, [...b.idVocab].sort((x, y) => x.order - y.order));
   ID_VOCAB_BY_ID.clear();
   ID_DICT.clear();
@@ -140,6 +146,11 @@ export function applyBundle(b: ContentBundle) {
   for (const c of CARDS) CARD_BY_ID.set(c.id, c);
   CONTENT_VERSION = b.version;
 }
+
+// Re-localize the registries whenever the UI language changes (runs before React re-renders).
+subscribeLang(() => {
+  if (RAW) applyBundle(RAW);
+});
 
 /** Dictionary words the user added (from Wiktionary or an AI tutor). Stored in kv "customWords". */
 export interface CustomWord {

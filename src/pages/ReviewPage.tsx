@@ -7,6 +7,7 @@ import { DECKS, type CardDef, type DeckId } from '../content';
 import { ALL_DECKS, buildSession } from '../lib/queue';
 import type { Grade } from '../lib/srs';
 import { useStore } from '../lib/store';
+import { t } from '../i18n';
 
 export function ReviewPage() {
   const [params] = useSearchParams();
@@ -40,28 +41,28 @@ export function ReviewPage() {
     [current, idx, store],
   );
 
-  const deckName = decks.length === 1 ? DECKS.find((d) => d.id === decks[0])?.name : 'Alle Bereiche';
+  const deckName = decks.length === 1 ? t(DECKS.find((d) => d.id === decks[0])?.name ?? '') : t('Alle Bereiche');
 
   if (!current) {
     return (
       <div className="mx-auto max-w-xl">
-        <PageHeader title="Wiederholung" subtitle={deckName} />
+        <PageHeader title={t("Wiederholung")} subtitle={deckName} />
         <Card className="text-center">
           <CheckCircle2 className="mx-auto mb-3 text-emerald-600" size={48} />
-          <div className="text-xl font-semibold">{stats.done ? 'Sitzung abgeschlossen!' : 'Nichts fällig'}</div>
+          <div className="text-xl font-semibold">{stats.done ? t("Sitzung abgeschlossen!") : t("Nichts fällig")}</div>
           {stats.done > 0 ? (
             <div className="mt-1 text-stone-600 dark:text-stone-400">
-              {stats.done} Wiederholungen · {Math.round((stats.ok / stats.done) * 100)} % gewusst
+              {stats.done} {t("Wiederholungen ·")} {Math.round((stats.ok / stats.done) * 100)} {t("% gewusst")}
             </div>
           ) : (
             <div className="mt-1 text-stone-600 dark:text-stone-400">
-              Neue Karten kommen täglich dazu. Du kannst Lektionen öffnen, Übungen machen oder im Wörterbuch stöbern.
+              {t("Neue Karten kommen täglich dazu. Du kannst Lektionen öffnen, Übungen machen oder im Wörterbuch stöbern.")}
             </div>
           )}
           <div className="mt-5 flex flex-wrap justify-center gap-2">
-            <ButtonLink to="/">Zur Übersicht</ButtonLink>
+            <ButtonLink to="/">{t("Zur Übersicht")}</ButtonLink>
             <ButtonLink to="/practice" variant="secondary">
-              Freies Üben
+              {t("Freies Üben")}
             </ButtonLink>
           </div>
         </Card>
@@ -80,13 +81,13 @@ export function ReviewPage() {
       </div>
       <div className="mb-2 flex items-center gap-2 text-xs text-stone-500">
         <LevelBadge level={current.level} />
-        {DECKS.find((d) => d.id === current.deck)?.name}
-        {isNew && <span className="rounded-md bg-soga-200 px-1.5 py-0.5 font-semibold text-soga-900">NEU</span>}
+        {t(DECKS.find((d) => d.id === current.deck)?.name ?? '')}
+        {isNew && <span className="rounded-md bg-soga-200 px-1.5 py-0.5 font-semibold text-soga-900">{t("NEU")}</span>}
       </div>
       <Card className="p-5 md:p-7">
         <ReviewCard key={`${current.id}-${idx}`} def={current} state={store.cards.get(current.id)?.state} onRate={rate} />
       </Card>
-      <p className="mt-3 hidden text-center text-xs text-stone-400 md:block">Tastatur: Leertaste = aufdecken · 1–4 = bewerten</p>
+      <p className="mt-3 hidden text-center text-xs text-stone-400 md:block">{t("Tastatur: Leertaste = aufdecken · 1–4 = bewerten")}</p>
     </div>
   );
 }
